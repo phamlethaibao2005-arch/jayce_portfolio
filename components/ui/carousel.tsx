@@ -95,6 +95,7 @@ function Carousel({
 
   React.useEffect(() => {
     if (!api) return
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing derived state from the Embla API ref becoming available, per Embla's documented React integration pattern
     onSelect(api)
     api.on("reInit", onSelect)
     api.on("select", onSelect)
