@@ -29,7 +29,9 @@ export async function SkillsSection({ locale }: { locale: Locale }) {
           {t("intro")}
         </p>
       </Reveal>
-      <LogoMarquee items={marqueeItems} />
+      <Reveal delay={0.1}>
+        <LogoMarquee items={marqueeItems} />
+      </Reveal>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SKILL_CATEGORIES.map((category, index) => (
           <Reveal key={category.id} delay={index * 0.05}>

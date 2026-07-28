@@ -17,9 +17,9 @@ function MarqueeRow({ items, reverse }: { items: MarqueeItem[]; reverse?: boolea
       {doubled.map(({ id, icon: Icon, label }, index) => (
         <span
           key={`${id}-${index}`}
-          className="flex shrink-0 items-center gap-2 text-muted-foreground"
+          className="flex shrink-0 items-center gap-2 rounded-full border border-border/60 bg-muted/50 px-3.5 py-1.5 text-muted-foreground"
         >
-          <Icon className="size-5" />
+          <Icon className="size-4 text-primary/80" />
           <span className="font-mono text-sm">{label}</span>
         </span>
       ))}
