@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 // Rendered, wrapped by `app/[locale]/layout.tsx`'s styled shell, when a
 // *page* nested under a valid `[locale]` segment calls `notFound()` (e.g. a
@@ -21,7 +21,9 @@ export default async function LocaleNotFound() {
         {t("title")}
       </h1>
       <p className="max-w-md text-muted-foreground">{t("body")}</p>
-      <Button render={<Link href="/" />}>{t("backHome")}</Button>
+      <Link href="/" className={buttonVariants()}>
+        {t("backHome")}
+      </Link>
     </main>
   );
 }

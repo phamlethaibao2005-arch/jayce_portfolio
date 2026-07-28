@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Download, ChevronDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { SocialLinks } from "@/components/layout/social-links";
 import { profile } from "@/data/profile";
 import type { Locale } from "@/data/types";
@@ -32,17 +32,17 @@ export async function HeroSection({ locale }: { locale: Locale }) {
             {t("subtitle")}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-            <Button size="lg" render={<a href="#projects" />}>
+            <a href="#projects" className={buttonVariants({ size: "lg" })}>
               {t("cta.work")}
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              render={<a href={profile.cvPath} download />}
+            </a>
+            <a
+              href={profile.cvPath}
+              download
+              className={buttonVariants({ variant: "outline", size: "lg" })}
             >
               <Download className="size-4" />
               {t("cta.cv")}
-            </Button>
+            </a>
           </div>
           <div className="mt-8 flex justify-center lg:justify-start">
             <SocialLinks />

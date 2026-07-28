@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { routing } from "@/i18n/routing";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import en from "@/messages/en.json";
 import "./globals.css";
 
@@ -54,9 +54,12 @@ export default function GlobalNotFound() {
             <p className="max-w-md text-muted-foreground">
               {en.notFound.body}
             </p>
-            <Button render={<Link href={`/${routing.defaultLocale}`} />}>
+            <Link
+              href={`/${routing.defaultLocale}`}
+              className={buttonVariants()}
+            >
               {en.notFound.backHome}
-            </Button>
+            </Link>
           </main>
         </ThemeProvider>
       </body>
