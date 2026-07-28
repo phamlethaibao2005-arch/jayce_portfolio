@@ -206,3 +206,24 @@
     transparent
   );
 }
+
+/* Reuses --angle/spin-angle from GradientRing. */
+.border-beam {
+  padding: 1.5px;
+  background: conic-gradient(from var(--angle), transparent, var(--primary), transparent 30%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: spin-angle 2.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam {
+    animation: none;
+  }
+}
