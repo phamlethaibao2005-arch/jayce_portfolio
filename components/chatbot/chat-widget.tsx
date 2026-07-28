@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ChatToggler } from "./chat-toggler";
 import { ChatWindow } from "./chat-window";
@@ -33,6 +33,12 @@ export function ChatWidget() {
   // only ever rendered client-side (dynamic import with ssr:false via
   // chat-widget-loader.tsx), so there's no SSR/client markup mismatch risk.
   const [messages, setMessages] = useState<DisplayMessage[]>(readStoredMessages);
+  // Mirrors `messages` for handleSend/handleRetry below. React (Strict Mode
+  // especially) may invoke a setState updater function more than once per
+  // call to check it's pure, so the network request itself must never live
+  // inside an updater — it has to run exactly once, after the updater has
+  // computed the next array via this ref.
+  const messagesRef = useRef(messages);
   const [isWaiting, setIsWaiting] = useState(false);
   const [rateLimitedUntil, setRateLimitedUntil] = useState<number | null>(null);
   const [countdownSec, setCountdownSec] = useState<number>();
@@ -133,9 +139,10 @@ export function ChatWidget() {
     (text: string) => {
       setMessages((prev) => {
         const next: DisplayMessage[] = [...prev, { id: makeId(), role: "user", text }];
-        void sendToApi(next);
+        messagesRef.current = next;
         return next;
       });
+      void sendToApi(messagesRef.current);
     },
     [sendToApi]
   );
@@ -143,9 +150,10 @@ export function ChatWidget() {
   const handleRetry = useCallback(() => {
     setMessages((prev) => {
       const withoutError = prev.filter((m) => !m.isError);
-      void sendToApi(withoutError);
+      messagesRef.current = withoutError;
       return withoutError;
     });
+    void sendToApi(messagesRef.current);
   }, [sendToApi]);
 
   function handleClear() {
