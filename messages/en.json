@@ -3,9 +3,6 @@
     "title": "Jayce (Phạm Lê Thái Bảo) — Portfolio",
     "description": "Personal portfolio of Jayce (Pham Le Thai Bao), a full-stack developer."
   },
-  "common": {
-    "buildingInProgress": "Portfolio content is under construction. Check back soon."
-  },
   "notFound": {
     "title": "Looks like this page took a wrong turn.",
     "body": "The page you're looking for doesn't exist or may have moved.",

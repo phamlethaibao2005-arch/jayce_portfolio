@@ -3,9 +3,6 @@
     "title": "Jayce (Phạm Lê Thái Bảo) — Portfolio",
     "description": "Trang portfolio cá nhân của Jayce (Phạm Lê Thái Bảo), lập trình viên Full-Stack."
   },
-  "common": {
-    "buildingInProgress": "Nội dung portfolio đang được xây dựng. Quay lại sau nhé."
-  },
   "notFound": {
     "title": "Có vẻ trang này đã lạc đường mất rồi.",
     "body": "Trang bạn đang tìm không tồn tại hoặc có thể đã được chuyển đi.",

@@ -14,7 +14,10 @@ export default async function LocaleNotFound() {
 
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-24 text-center">
-      <h1 className="font-display text-3xl font-semibold text-foreground">
+      <p className="bg-gradient-to-r from-(--gradient-from) to-(--gradient-to) bg-clip-text font-display text-7xl font-bold text-transparent sm:text-8xl">
+        404
+      </p>
+      <h1 className="font-display text-xl font-semibold text-foreground sm:text-2xl">
         {t("title")}
       </h1>
       <p className="max-w-md text-muted-foreground">{t("body")}</p>

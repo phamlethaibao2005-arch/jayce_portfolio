@@ -1,7 +1,14 @@
 import { hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { HeroSection } from "@/components/sections/hero-section";
+import { AboutSection } from "@/components/sections/about-section";
+import { ExperienceSection } from "@/components/sections/experience-section";
+import { SkillsSection } from "@/components/sections/skills-section";
+import { ServicesSection } from "@/components/sections/services-section";
+import { ProjectsSection } from "@/components/sections/projects-section";
+import { ContactSection } from "@/components/sections/contact-section";
 
 type HomePageProps = {
   params: Promise<{ locale: string }>;
@@ -10,24 +17,21 @@ type HomePageProps = {
 export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
 
-  // `locale` here is the raw route param (typed `string`), not yet narrowed
-  // to next-intl's `Locale` union — validate before handing it to
-  // `setRequestLocale`. See the matching guard in `app/[locale]/layout.tsx`.
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
 
   setRequestLocale(locale);
-  const t = await getTranslations("common");
 
   return (
-    <main
-      id="main-content"
-      className="flex flex-1 items-center justify-center px-6 pt-16 pb-24 text-center"
-    >
-      <p className="max-w-md font-display text-2xl font-semibold text-foreground">
-        {t("buildingInProgress")}
-      </p>
+    <main id="main-content" className="flex-1">
+      <HeroSection locale={locale} />
+      <AboutSection locale={locale} />
+      <ExperienceSection locale={locale} />
+      <SkillsSection locale={locale} />
+      <ServicesSection locale={locale} />
+      <ProjectsSection locale={locale} />
+      <ContactSection locale={locale} />
     </main>
   );
 }
