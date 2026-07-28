@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { SectionShell } from "./section-shell";
 import { Reveal } from "@/components/effects/reveal";
+import { LogoMarquee } from "@/components/effects/logo-marquee";
 import {
   Card,
   CardHeader,
@@ -19,6 +20,7 @@ import type { Locale } from "@/data/types";
 export async function SkillsSection({ locale }: { locale: Locale }) {
   const t = await getTranslations("skills");
   const softSkills = t.raw("softSkills") as string[];
+  const marqueeItems = SKILL_CATEGORIES.flatMap((category) => category.skills);
 
   return (
     <SectionShell id="skills" eyebrow={t("eyebrow")} title={t("title")}>
@@ -27,8 +29,7 @@ export async function SkillsSection({ locale }: { locale: Locale }) {
           {t("intro")}
         </p>
       </Reveal>
-      {/* spec 06 §5.3's infinite LogoMarquee is deferred to Phase 4 — a
-          static category grid for now. */}
+      <LogoMarquee items={marqueeItems} />
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SKILL_CATEGORIES.map((category, index) => (
           <Reveal key={category.id} delay={index * 0.05}>
