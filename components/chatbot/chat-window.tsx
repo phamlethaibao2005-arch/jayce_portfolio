@@ -43,12 +43,16 @@ export function ChatWindow({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="bottom"
+        showCloseButton={false}
         // The base `data-[side=bottom]:*` classes (sheet.tsx) set inset-x-0/
         // bottom-0/h-auto with an attribute-selector, which has *higher* CSS
         // specificity than a plain `sm:` breakpoint class — without `!` the
         // sm+ overrides below silently lose and the panel anchors full-width
-        // from the left instead of docking bottom-right.
-        className="flex h-[92vh] flex-col gap-0 p-0 sm:inset-auto! sm:left-auto! sm:bottom-24! sm:right-6! sm:h-140! sm:w-95 sm:rounded-2xl sm:border"
+        // from the left instead of docking bottom-right. `overflow-hidden`
+        // is required so the fixed-height panel clips instead of growing
+        // past it when ChatMessages' content is tall (it scrolls internally
+        // instead — see chat-messages.tsx's min-h-0 fix).
+        className="flex h-[92vh] flex-col gap-0 overflow-hidden p-0 sm:inset-auto! sm:left-auto! sm:bottom-24! sm:right-6! sm:h-140! sm:w-95 sm:rounded-2xl sm:border"
       >
         <ChatHeader title={title} onClear={onClear} clearLabel={clearLabel} />
         <ChatMessages

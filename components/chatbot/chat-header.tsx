@@ -1,7 +1,7 @@
-import { Trash2 } from "lucide-react";
+import { Trash2, X } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { profile } from "@/data/profile";
-import { SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { SheetClose, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 export function ChatHeader({
   title,
@@ -24,14 +24,30 @@ export function ChatHeader({
           AI Assistant
         </p>
       </div>
-      <button
-        type="button"
-        onClick={onClear}
-        aria-label={clearLabel}
-        className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-      >
-        <Trash2 className="size-4" />
-      </button>
+      {/* SheetContent's own default close button is disabled (showCloseButton={false}
+          in chat-window.tsx) — it's absolutely positioned over the whole panel and
+          collided with this row's own icons. This is the one explicit close control. */}
+      <div className="flex items-center gap-1">
+        <button
+          type="button"
+          onClick={onClear}
+          aria-label={clearLabel}
+          className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          <Trash2 className="size-4" />
+        </button>
+        <SheetClose
+          render={
+            <button
+              type="button"
+              aria-label="Close"
+              className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            />
+          }
+        >
+          <X className="size-4" />
+        </SheetClose>
+      </div>
     </SheetHeader>
   );
 }

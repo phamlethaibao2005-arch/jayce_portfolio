@@ -44,7 +44,11 @@ export function ChatMessages({
   const lastMessage = messages.at(-1);
 
   return (
-    <ScrollArea className="flex-1 px-3">
+    // min-h-0 is required: a flex child's default min-height is `auto`
+    // (its content size), so without this the ScrollArea grows to fit all
+    // messages instead of scrolling internally — pushing the input off the
+    // bottom and spilling the whole panel past its fixed height.
+    <ScrollArea className="min-h-0 flex-1 px-3">
       <div
         role="log"
         aria-live="polite"
