@@ -5,6 +5,7 @@ import { SocialLinks } from "@/components/layout/social-links";
 import { TypewriterText } from "@/components/effects/typewriter-text";
 import { HeroBackground } from "@/components/effects/hero-background";
 import { GradientRing } from "@/components/effects/gradient-ring";
+import { HeroParallax } from "@/components/effects/hero-parallax";
 import { profile } from "@/data/profile";
 import type { Locale } from "@/data/types";
 
@@ -18,44 +19,50 @@ export async function HeroSection({ locale }: { locale: Locale }) {
     >
       <HeroBackground />
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-8">
-        <div className="order-2 text-center lg:order-1 lg:text-left">
-          <p className="mb-3 font-mono text-sm font-medium text-primary">
-            {t("greeting")} {profile.displayName}
-          </p>
-          <h1 className="text-balance font-display text-4xl font-bold text-foreground sm:text-5xl lg:text-6xl">
-            <TypewriterText phrases={[...profile.roles[locale]]} />
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-pretty text-muted-foreground lg:mx-0">
-            {t("subtitle")}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-            <a href="#projects" className={buttonVariants({ size: "lg" })}>
-              {t("cta.work")}
-            </a>
-            <a
-              href={profile.cvPath}
-              download
-              className={buttonVariants({ variant: "outline", size: "lg" })}
-            >
-              <Download className="size-4" />
-              {t("cta.cv")}
-            </a>
-          </div>
-          <div className="mt-8 flex justify-center lg:justify-start">
-            <SocialLinks />
-          </div>
-        </div>
-        <div className="order-1 flex justify-center lg:order-2">
-          {/* Portrait placeholder — no photo asset exists yet (plan's
-              "Out of scope"); swap for next/image once one lands. */}
-          <GradientRing className="flex size-56 items-center justify-center sm:size-72">
-            <div className="relative flex size-full items-center justify-center rounded-full bg-gradient-to-br from-(--gradient-from) to-(--gradient-to) p-1.5 shadow-[0_0_60px_-15px_var(--glow)]">
-              <div className="flex size-full items-center justify-center rounded-full bg-muted font-display text-6xl font-bold text-muted-foreground sm:text-7xl">
-                {profile.alias.charAt(0)}
+        <HeroParallax
+          textClassName="order-2 text-center lg:order-1 lg:text-left"
+          imageClassName="order-1 flex justify-center lg:order-2"
+          text={
+            <>
+              <p className="mb-3 font-mono text-sm font-medium text-primary">
+                {t("greeting")} {profile.displayName}
+              </p>
+              <h1 className="text-balance font-display text-4xl font-bold text-foreground sm:text-5xl lg:text-6xl">
+                <TypewriterText phrases={[...profile.roles[locale]]} />
+              </h1>
+              <p className="mx-auto mt-5 max-w-xl text-pretty text-muted-foreground lg:mx-0">
+                {t("subtitle")}
+              </p>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+                <a href="#projects" className={buttonVariants({ size: "lg" })}>
+                  {t("cta.work")}
+                </a>
+                <a
+                  href={profile.cvPath}
+                  download
+                  className={buttonVariants({ variant: "outline", size: "lg" })}
+                >
+                  <Download className="size-4" />
+                  {t("cta.cv")}
+                </a>
               </div>
-            </div>
-          </GradientRing>
-        </div>
+              <div className="mt-8 flex justify-center lg:justify-start">
+                <SocialLinks />
+              </div>
+            </>
+          }
+          image={
+            // Portrait placeholder — no photo asset exists yet (Phase 3's
+            // "Out of scope"); swap for next/image once one lands.
+            <GradientRing className="flex size-56 items-center justify-center sm:size-72">
+              <div className="relative flex size-full items-center justify-center rounded-full bg-gradient-to-br from-(--gradient-from) to-(--gradient-to) p-1.5 shadow-[0_0_60px_-15px_var(--glow)]">
+                <div className="flex size-full items-center justify-center rounded-full bg-muted font-display text-6xl font-bold text-muted-foreground sm:text-7xl">
+                  {profile.alias.charAt(0)}
+                </div>
+              </div>
+            </GradientRing>
+          }
+        />
       </div>
       <a
         href="#about"
