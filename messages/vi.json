@@ -5,5 +5,10 @@
   },
   "common": {
     "buildingInProgress": "Nội dung portfolio đang được xây dựng. Quay lại sau nhé."
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "body": "Trang bạn đang tìm không tồn tại hoặc đã được di chuyển.",
+    "backHome": "Về trang chủ"
   }
 }

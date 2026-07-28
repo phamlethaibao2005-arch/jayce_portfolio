@@ -33,10 +33,31 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+// Reject any `[locale]` value outside `routing.locales` at the routing level
+// (before this layout even runs), instead of letting it fall through to the
+// `notFound()` call below. `app/[locale]/layout.tsx` is this app's only
+// layout (no `app/layout.tsx`), so if an invalid locale reached that
+// `notFound()` call, there would be no parent boundary left to catch it and
+// swap in a styled not-found page — Next would fall back to its bare,
+// unstyled default 404 shell (no `lang`, no fonts/tokens/theme). With
+// `dynamicParams = false`, an unlisted locale is instead treated the same as
+// any other unmatched URL and handled by `app/global-not-found.tsx`, which
+// *can* render a full styled `<html lang>` document for this case. See
+// node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/dynamicParams.md
+export const dynamicParams = false;
+
 export async function generateMetadata({
   params,
 }: Pick<LocaleLayoutProps, "params">): Promise<Metadata> {
   const { locale } = await params;
+
+  // `locale` here is the raw route param (typed `string`), not yet narrowed
+  // to next-intl's `Locale` union — validate before handing it to
+  // `setRequestLocale`. See the matching guard in the layout body below.
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+
   setRequestLocale(locale);
   const t = await getTranslations("meta");
 
@@ -52,6 +73,9 @@ export default async function LocaleLayout({
 }: LocaleLayoutProps) {
   const { locale } = await params;
 
+  // Defense in depth: with `dynamicParams = false` above, an unlisted locale
+  // should never reach this point (Next.js 404s it before rendering starts).
+  // Kept in case that guarantee ever changes.
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
