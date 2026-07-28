@@ -6,6 +6,8 @@ import { TypewriterText } from "@/components/effects/typewriter-text";
 import { HeroBackground } from "@/components/effects/hero-background";
 import { GradientRing } from "@/components/effects/gradient-ring";
 import { HeroParallax } from "@/components/effects/hero-parallax";
+import { HeroCtaLink } from "@/components/effects/hero-cta-link";
+import { cn } from "@/lib/utils";
 import { profile } from "@/data/profile";
 import type { Locale } from "@/data/types";
 
@@ -34,17 +36,21 @@ export async function HeroSection({ locale }: { locale: Locale }) {
                 {t("subtitle")}
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-                <a href="#projects" className={buttonVariants({ size: "lg" })}>
+                <HeroCtaLink
+                  href="#projects"
+                  className={cn(buttonVariants({ size: "lg" }), "group/cta")}
+                >
                   {t("cta.work")}
-                </a>
-                <a
+                  <ChevronDown className="size-4 -rotate-90 transition-transform group-hover/cta:translate-x-1" />
+                </HeroCtaLink>
+                <HeroCtaLink
                   href={profile.cvPath}
                   download
                   className={buttonVariants({ variant: "outline", size: "lg" })}
                 >
                   <Download className="size-4" />
                   {t("cta.cv")}
-                </a>
+                </HeroCtaLink>
               </div>
               <div className="mt-8 flex justify-center lg:justify-start">
                 <SocialLinks />
