@@ -10,6 +10,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { ChatWidgetLoader } from "@/components/chatbot/chat-widget-loader";
 import "../globals.css";
 
 const inter = Inter({
@@ -108,6 +109,7 @@ export default async function LocaleLayout({
               <SiteFooter />
             </TooltipProvider>
             <Toaster />
+            <ChatWidgetLoader />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>
