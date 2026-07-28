@@ -7,6 +7,9 @@ import { ThemeProvider } from "next-themes";
 import { routing } from "@/i18n/routing";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
+import { ScrollProgress } from "@/components/layout/scroll-progress";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
 import "../globals.css";
 
 const inter = Inter({
@@ -81,6 +84,7 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
+  const t = await getTranslations("nav");
 
   return (
     <html
@@ -91,7 +95,18 @@ export default async function LocaleLayout({
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <NextIntlClientProvider>
-            <TooltipProvider>{children}</TooltipProvider>
+            <TooltipProvider>
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+              >
+                {t("skipToContent")}
+              </a>
+              <ScrollProgress />
+              <SiteHeader />
+              {children}
+              <SiteFooter />
+            </TooltipProvider>
             <Toaster />
           </NextIntlClientProvider>
         </ThemeProvider>
