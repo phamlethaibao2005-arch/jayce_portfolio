@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { MapPin, GraduationCap, Briefcase, Coffee } from "lucide-react";
 import { SectionShell } from "./section-shell";
 import { Reveal } from "@/components/effects/reveal";
+import { SpotlightCard } from "@/components/effects/spotlight-card";
 import { Card, CardContent } from "@/components/ui/card";
 import { profile } from "@/data/profile";
 import type { Locale } from "@/data/types";
@@ -34,14 +35,16 @@ export async function AboutSection({ locale }: { locale: Locale }) {
               {profile.facts.map((fact, index) => {
                 const Icon = FACT_ICONS[index % FACT_ICONS.length];
                 return (
-                  <Card key={fact[locale]} className="border-border/60">
-                    <CardContent className="flex items-center gap-2.5">
-                      <Icon className="size-4 shrink-0 text-primary" />
-                      <span className="text-sm text-foreground">
-                        {fact[locale]}
-                      </span>
-                    </CardContent>
-                  </Card>
+                  <SpotlightCard key={fact[locale]} className="rounded-xl">
+                    <Card className="h-full border-border/60">
+                      <CardContent className="flex items-center gap-2.5">
+                        <Icon className="size-4 shrink-0 text-primary" />
+                        <span className="text-sm text-foreground">
+                          {fact[locale]}
+                        </span>
+                      </CardContent>
+                    </Card>
+                  </SpotlightCard>
                 );
               })}
             </div>
