@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: node scripts/check-messages.mjs
+
+      - run: npm run build
+        env:
+          # Optional — the build succeeds without these (routes that need
+          # them just no-op/warn at request time), but setting them avoids
+          # noisy build-time warnings and matches production behavior.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_CONTACT_FORMSPREE_ID: ${{ vars.NEXT_PUBLIC_CONTACT_FORMSPREE_ID }}
