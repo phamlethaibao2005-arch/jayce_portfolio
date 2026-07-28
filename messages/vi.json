@@ -7,8 +7,8 @@
     "buildingInProgress": "Nội dung portfolio đang được xây dựng. Quay lại sau nhé."
   },
   "notFound": {
-    "title": "Không tìm thấy trang",
-    "body": "Trang bạn đang tìm không tồn tại hoặc đã được di chuyển.",
+    "title": "Có vẻ trang này đã lạc đường mất rồi.",
+    "body": "Trang bạn đang tìm không tồn tại hoặc có thể đã được chuyển đi.",
     "backHome": "Về trang chủ"
   },
   "nav": {
@@ -34,5 +34,90 @@
     "tagline": "Lập trình viên Full-Stack, xây dựng trải nghiệm web gọn gàng và chỉn chu.",
     "backToTop": "Về đầu trang",
     "copyright": "© {year} Jayce (Phạm Lê Thái Bảo)"
+  },
+  "hero": {
+    "greeting": "Xin chào, tôi là",
+    "subtitle": "Tôi thiết kế và xây dựng những trải nghiệm số trọn vẹn — từ giao diện gọn gàng đến hệ thống backend vững chắc.",
+    "cta": {
+      "work": "Xem dự án của tôi",
+      "cv": "Tải CV"
+    },
+    "scrollHint": "Cuộn để khám phá"
+  },
+  "about": {
+    "eyebrow": "01 · Giới thiệu",
+    "title": "Về tôi",
+    "body": "Tôi là một lập trình viên Full-Stack thích biến những vấn đề phức tạp thành trải nghiệm số gọn gàng, dễ dùng. Hành trình của tôi bắt đầu tại Trường Đại học Khoa học Tự nhiên, ĐHQG TP.HCM, nơi sự tò mò về cách mọi thứ vận hành dần trở thành thói quen tự tay xây dựng — từ giao diện trực quan với React đến hệ thống backend đáng tin cậy với Node.js và Firebase. Tôi thích làm chủ một giải pháp từ đầu đến cuối và nhìn nó thành hình, luôn sẵn sàng đón nhận dự án và đội nhóm mới để học hỏi thêm.",
+    "missionLabel": "Sứ mệnh",
+    "mission": "Dùng những kỹ năng đang có để xây sản phẩm gọn gàng, có thể mở rộng, và không ngừng học hỏi để giải quyết vấn đề thực tế.",
+    "visionLabel": "Tầm nhìn",
+    "vision": "Tạo ra những giải pháp tinh tế, kết nối công nghệ với con người."
+  },
+  "experience": {
+    "eyebrow": "02 · Hành trình",
+    "title": "Kinh nghiệm",
+    "badge": {
+      "work": "Công việc",
+      "education": "Học vấn"
+    }
+  },
+  "skills": {
+    "eyebrow": "03 · Bộ công cụ",
+    "title": "Kỹ năng",
+    "intro": "Tôi biến yêu cầu thành mã nguồn gọn gàng, hiệu quả và có thể mở rộng. Đây là những công cụ tôi dùng để xây dựng.",
+    "softSkillsHeading": "Kỹ năng mềm",
+    "softSkills": [
+      "Giải quyết vấn đề",
+      "Làm việc nhóm",
+      "Giao tiếp hiệu quả",
+      "Khả năng thích ứng",
+      "Chú ý chi tiết",
+      "Quản lý thời gian",
+      "Sáng tạo",
+      "Tư duy phản biện"
+    ],
+    "level": {
+      "proficient": "Thành thạo",
+      "familiar": "Cơ bản"
+    }
+  },
+  "services": {
+    "eyebrow": "04 · Tôi làm gì",
+    "title": "Dịch vụ"
+  },
+  "projects": {
+    "eyebrow": "05 · Dự án tiêu biểu",
+    "title": "Dự án",
+    "viewProject": "Xem trực tiếp",
+    "sourceCode": "Mã nguồn",
+    "featured": "Nổi bật"
+  },
+  "contact": {
+    "eyebrow": "06 · Liên hệ",
+    "title": "Liên hệ",
+    "headline": "Cùng trò chuyện nhé",
+    "pitch": "Có dự án đang ấp ủ hay chỉ muốn chào hỏi? Tôi luôn vui khi được nghe về ý tưởng và cơ hội mới.",
+    "labels": {
+      "phone": "Điện thoại",
+      "email": "Email",
+      "address": "Địa chỉ"
+    },
+    "form": {
+      "name": { "label": "Họ tên", "placeholder": "Nguyễn Văn A" },
+      "email": { "label": "Email", "placeholder": "email@vidu.com" },
+      "subject": { "label": "Chủ đề (không bắt buộc)", "placeholder": "Cùng xây dựng điều gì đó" },
+      "message": { "label": "Nội dung", "placeholder": "Kể cho tôi nghe về dự án của bạn…" },
+      "submit": "Gửi tin nhắn",
+      "submitting": "Đang gửi…"
+    },
+    "errors": {
+      "name": "Họ tên phải từ 2–100 ký tự.",
+      "email": "Vui lòng nhập email hợp lệ.",
+      "message": "Nội dung phải từ 10–2000 ký tự."
+    },
+    "toast": {
+      "success": "Đã gửi tin nhắn — tôi sẽ phản hồi sớm nhất có thể!",
+      "error": "Đã có lỗi xảy ra. Vui lòng thử lại hoặc gửi email trực tiếp cho tôi."
+    }
   }
 }
