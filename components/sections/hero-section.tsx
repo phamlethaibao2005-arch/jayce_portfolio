@@ -4,6 +4,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { SocialLinks } from "@/components/layout/social-links";
 import { TypewriterText } from "@/components/effects/typewriter-text";
 import { HeroBackground } from "@/components/effects/hero-background";
+import { GradientRing } from "@/components/effects/gradient-ring";
 import { profile } from "@/data/profile";
 import type { Locale } from "@/data/types";
 
@@ -47,11 +48,13 @@ export async function HeroSection({ locale }: { locale: Locale }) {
         <div className="order-1 flex justify-center lg:order-2">
           {/* Portrait placeholder — no photo asset exists yet (plan's
               "Out of scope"); swap for next/image once one lands. */}
-          <div className="relative flex size-56 items-center justify-center rounded-full bg-gradient-to-br from-(--gradient-from) to-(--gradient-to) p-1.5 shadow-[0_0_60px_-15px_var(--glow)] sm:size-72">
-            <div className="flex size-full items-center justify-center rounded-full bg-muted font-display text-6xl font-bold text-muted-foreground sm:text-7xl">
-              {profile.alias.charAt(0)}
+          <GradientRing className="flex size-56 items-center justify-center sm:size-72">
+            <div className="relative flex size-full items-center justify-center rounded-full bg-gradient-to-br from-(--gradient-from) to-(--gradient-to) p-1.5 shadow-[0_0_60px_-15px_var(--glow)]">
+              <div className="flex size-full items-center justify-center rounded-full bg-muted font-display text-6xl font-bold text-muted-foreground sm:text-7xl">
+                {profile.alias.charAt(0)}
+              </div>
             </div>
-          </div>
+          </GradientRing>
         </div>
       </div>
       <a

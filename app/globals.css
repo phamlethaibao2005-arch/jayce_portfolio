@@ -147,3 +147,32 @@
     opacity: 0;
   }
 }
+
+/* Shared by GradientRing and BorderBeam. */
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes spin-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+.gradient-ring {
+  background: conic-gradient(
+    from var(--angle),
+    var(--gradient-from),
+    var(--gradient-to),
+    var(--gradient-from)
+  );
+  animation: spin-angle 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-ring {
+    animation: none;
+  }
+}
