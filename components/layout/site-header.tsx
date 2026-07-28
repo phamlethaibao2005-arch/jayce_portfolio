@@ -10,7 +10,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
   const { scrollY } = useScroll();
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(() => scrollY.get() > 16);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 16);
@@ -26,14 +26,14 @@ export function SiteHeader() {
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#hero"
-          className="bg-gradient-to-r from-[--gradient-from] to-[--gradient-to] bg-clip-text font-display text-lg font-bold text-transparent"
+          className="bg-gradient-to-r from-(--gradient-from) to-(--gradient-to) bg-clip-text font-display text-lg font-bold text-transparent"
         >
           JAYCE
         </a>
         <DesktopNav />
         <div className="flex items-center gap-2">
           <div className="hidden lg:block">
-            <LocaleSwitcher />
+            <LocaleSwitcher layoutId="locale-pill-header" />
           </div>
           <ThemeToggle />
           <MobileNav />

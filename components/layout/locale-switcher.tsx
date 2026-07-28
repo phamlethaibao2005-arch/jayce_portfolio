@@ -5,7 +5,13 @@ import { motion } from "motion/react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
-export function LocaleSwitcher() {
+interface LocaleSwitcherProps {
+  layoutId?: string;
+}
+
+export function LocaleSwitcher({
+  layoutId = "locale-pill",
+}: LocaleSwitcherProps = {}) {
   const t = useTranslations("locale");
   const locale = useLocale();
   const pathname = usePathname();
@@ -29,7 +35,7 @@ export function LocaleSwitcher() {
           >
             {isActive && (
               <motion.span
-                layoutId="locale-pill"
+                layoutId={layoutId}
                 className="absolute inset-0 -z-10 rounded-full bg-primary"
                 transition={{ type: "spring", duration: 0.3, bounce: 0.2 }}
               />

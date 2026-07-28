@@ -64,7 +64,7 @@ export function MobileNav() {
           ))}
         </nav>
         <div className="mt-auto flex items-center justify-between border-t border-border px-4 py-4">
-          <LocaleSwitcher />
+          <LocaleSwitcher layoutId="locale-pill-sheet" />
           <ThemeToggle />
         </div>
         <div className="flex justify-center px-4 pb-4">
