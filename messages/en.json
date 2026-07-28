@@ -10,5 +10,29 @@
     "title": "Page not found",
     "body": "The page you're looking for doesn't exist or may have moved.",
     "backHome": "Back home"
+  },
+  "nav": {
+    "skipToContent": "Skip to content",
+    "primaryNavigation": "Primary navigation",
+    "mobileNavigation": "Mobile navigation",
+    "openMenu": "Open menu",
+    "hero": "Home",
+    "about": "About",
+    "experience": "Experience",
+    "skills": "Skills",
+    "services": "Services",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "theme": {
+    "toggle": "Toggle theme"
+  },
+  "locale": {
+    "switchTo": "Switch to {locale, select, en {English} vi {Vietnamese} other {}}"
+  },
+  "footer": {
+    "tagline": "Full-Stack Developer crafting clean, thoughtful web experiences.",
+    "backToTop": "Back to top",
+    "copyright": "© {year} Jayce (Phạm Lê Thái Bảo)"
   }
 }

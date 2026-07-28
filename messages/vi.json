@@ -10,5 +10,29 @@
     "title": "Không tìm thấy trang",
     "body": "Trang bạn đang tìm không tồn tại hoặc đã được di chuyển.",
     "backHome": "Về trang chủ"
+  },
+  "nav": {
+    "skipToContent": "Bỏ qua để đến nội dung",
+    "primaryNavigation": "Điều hướng chính",
+    "mobileNavigation": "Điều hướng di động",
+    "openMenu": "Mở menu",
+    "hero": "Trang chủ",
+    "about": "Giới thiệu",
+    "experience": "Kinh nghiệm",
+    "skills": "Kỹ năng",
+    "services": "Dịch vụ",
+    "projects": "Dự án",
+    "contact": "Liên hệ"
+  },
+  "theme": {
+    "toggle": "Chuyển giao diện"
+  },
+  "locale": {
+    "switchTo": "Chuyển sang {locale, select, en {tiếng Anh} vi {tiếng Việt} other {}}"
+  },
+  "footer": {
+    "tagline": "Lập trình viên Full-Stack, xây dựng trải nghiệm web gọn gàng và chỉn chu.",
+    "backToTop": "Về đầu trang",
+    "copyright": "© {year} Jayce (Phạm Lê Thái Bảo)"
   }
 }
