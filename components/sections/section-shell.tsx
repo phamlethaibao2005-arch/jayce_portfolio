@@ -35,7 +35,7 @@ export function SectionShell({
             )}
             <h2
               id={headingId}
-              className="font-display text-3xl font-bold text-foreground sm:text-4xl"
+              className="font-display text-3xl font-extrabold text-foreground sm:text-4xl"
             >
               {title}
             </h2>

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Jayce (Phạm Lê Thái Bảo) — Portfolio",
-    "description": "Trang portfolio cá nhân của Jayce (Phạm Lê Thái Bảo), lập trình viên Full-Stack."
+    "description": "Trang portfolio cá nhân của Jayce (Phạm Lê Thái Bảo), kỹ sư Phần mềm & AI."
   },
   "notFound": {
     "title": "Có vẻ trang này đã lạc đường mất rồi.",
@@ -28,13 +28,13 @@
     "switchTo": "Chuyển sang {locale, select, en {tiếng Anh} vi {tiếng Việt} other {}}"
   },
   "footer": {
-    "tagline": "Lập trình viên Full-Stack, xây dựng trải nghiệm web gọn gàng và chỉn chu.",
+    "tagline": "Kỹ sư Phần mềm & AI, xây dựng những trải nghiệm số gọn gàng và chỉn chu.",
     "backToTop": "Về đầu trang",
     "copyright": "© {year} Jayce (Phạm Lê Thái Bảo)"
   },
   "hero": {
     "greeting": "Xin chào, tôi là",
-    "subtitle": "Tôi thiết kế và xây dựng những trải nghiệm số trọn vẹn — từ giao diện gọn gàng đến hệ thống backend vững chắc.",
+    "subtitle": "Tôi thiết kế và xây dựng phần mềm sẵn sàng sản xuất — từ ứng dụng web full-stack đến các tính năng tích hợp AI — biến vấn đề phức tạp thành hệ thống hoạt động thực tế.",
     "cta": {
       "work": "Xem dự án của tôi",
       "cv": "Tải CV"
@@ -44,7 +44,7 @@
   "about": {
     "eyebrow": "01 · Giới thiệu",
     "title": "Về tôi",
-    "body": "Tôi là một lập trình viên Full-Stack thích biến những vấn đề phức tạp thành trải nghiệm số gọn gàng, dễ dùng. Hành trình của tôi bắt đầu tại Trường Đại học Khoa học Tự nhiên, ĐHQG TP.HCM, nơi sự tò mò về cách mọi thứ vận hành dần trở thành thói quen tự tay xây dựng — từ giao diện trực quan với React đến hệ thống backend đáng tin cậy với Node.js và Firebase. Tôi thích làm chủ một giải pháp từ đầu đến cuối và nhìn nó thành hình, luôn sẵn sàng đón nhận dự án và đội nhóm mới để học hỏi thêm.",
+    "body": "Tôi là một kỹ sư phần mềm thích kết hợp công nghệ web hiện đại với AI để xây dựng những ứng dụng sẵn sàng sản xuất. Hành trình của tôi bắt đầu tại Trường Đại học Khoa học Tự nhiên, ĐHQG TP.HCM, nơi nền tảng vững chắc về lập trình hướng đối tượng và cấu trúc dữ liệu & giải thuật dần trở thành thói quen xây dựng hệ thống thực tế — từ ứng dụng full-stack với Next.js, TypeScript đến các tính năng AI dùng Gemini và các LLM khác. Tôi thích làm chủ một giải pháp từ đầu đến cuối và nhìn nó thành hình, luôn sẵn sàng đón nhận dự án và đội nhóm mới để học hỏi thêm.",
     "missionLabel": "Sứ mệnh",
     "mission": "Dùng những kỹ năng đang có để xây sản phẩm gọn gàng, có thể mở rộng, và không ngừng học hỏi để giải quyết vấn đề thực tế.",
     "visionLabel": "Tầm nhìn",
@@ -61,7 +61,7 @@
   "skills": {
     "eyebrow": "03 · Bộ công cụ",
     "title": "Kỹ năng",
-    "intro": "Tôi biến yêu cầu thành mã nguồn gọn gàng, hiệu quả và có thể mở rộng. Đây là những công cụ tôi dùng để xây dựng.",
+    "intro": "Tôi biến yêu cầu thành mã nguồn gọn gàng, hiệu quả và có thể mở rộng — từ ứng dụng full-stack đến các tính năng tích hợp AI. Đây là những công cụ tôi dùng để xây dựng.",
     "softSkillsHeading": "Kỹ năng mềm",
     "softSkills": [
       "Giải quyết vấn đề",

@@ -43,7 +43,7 @@ export function ChatInput({
         // auto-grow-to-fit) — a manual JS resize on top of that fought it
         // for control of the element's height. resize-none only disables
         // the drag handle; max-h/min-h just bound the native auto-grow.
-        className="max-h-[120px] min-h-9 resize-none py-2"
+        className="max-h-30 min-h-9 resize-none py-2"
       />
       <Button
         type="button"

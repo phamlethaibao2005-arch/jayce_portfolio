@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jayce Portfolio
 
-## Getting Started
+Personal portfolio and resume site for **Phạm Lê Thái Bảo (Jayce Carter)**, built with Next.js 16 (App Router). It features a bilingual (EN/VI) UI, an AI chatbot backed by Google Gemini that answers questions using Jayce's profile, and a fully animated, accessible, SEO-ready single-page layout.
 
-First, run the development server:
+## Features
+
+- **Bilingual content (EN/VI)** — powered by `next-intl`, with locale-aware routing (`/en`, `/vi`) and a locale switcher that preserves scroll position and chat state.
+- **AI chatbot** — a Gemini-powered assistant (`/api/chat`) that answers visitor questions grounded in Jayce's profile, returning structured (JSON schema) responses. The API key stays server-side only.
+- **Section-based landing page** — hero, about, experience, education, skills, services, projects, and contact, each with scroll-triggered animation.
+- **Animation** — [Motion](https://motion.dev) + GSAP ScrollTrigger, with effects respecting `prefers-reduced-motion`.
+- **Dark / light theme** — via `next-themes`, defaulting to the OS preference.
+- **Contact form** — client-side validation (`react-hook-form` + `zod`) submitting through Formspree.
+- **SEO & metadata** — canonical URLs, hreflang, Open Graph/Twitter images, JSON-LD `Person` schema, sitemap, and robots.txt.
+- **Accessibility** — landmark regions, `aria-labelledby` section headings, keyboard-navigable nav and chatbot.
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Framework | [Next.js 16](https://nextjs.org) (App Router), React 19, TypeScript |
+| Styling / UI | Tailwind CSS v4, shadcn/ui, Radix/Base UI primitives |
+| Animation | Motion, GSAP (ScrollTrigger) |
+| i18n | next-intl |
+| AI | Google Gemini (`@google/genai`) |
+| Forms | react-hook-form, zod, Formspree |
+| Tooling | ESLint, TypeScript |
+| Deployment | Vercel |
+
+## Project structure
+
+```
+app/[locale]/       Localized routes (page, layout, not-found, OG image)
+app/api/chat/        Gemini chatbot API route
+components/          UI, layout, section, chatbot, and effect components
+data/                Typed content model (profile, experience, projects, skills, services)
+lib/                 Site constants, animation config, shared utilities
+messages/            en.json / vi.json translation catalogs
+specs/               Design & implementation specs for this rebuild
+public/              Static assets (images, CV/résumé)
+```
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 20+
+- npm (or another Node package manager)
+
+### Installation
+
+```bash
+npm install
+```
+
+### Environment variables
+
+Copy `.env.example` to `.env.local` and fill in the values:
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `GEMINI_API_KEY` | Yes, for the chatbot | Google Gemini API key used server-side by `/api/chat` |
+| `NEXT_PUBLIC_SITE_URL` | Recommended for production | Canonical site URL used in metadata, sitemap, robots, and JSON-LD |
+| `NEXT_PUBLIC_CONTACT_FORMSPREE_ID` | Optional | Formspree form ID for the contact form (falls back to a default ID if unset) |
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Script | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm run check-messages` | Validate translation message parity between `en.json` and `vi.json` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The app is deployed on [Vercel](https://vercel.com). Set the environment variables above in the project settings before deploying. See `specs/10-deployment.md` for the full go-live checklist.
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT — see [LICENSE](./LICENSE).

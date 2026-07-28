@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import Image from "next/image";
 import { Download, ChevronDown } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { SocialLinks } from "@/components/layout/social-links";
@@ -32,7 +33,7 @@ export async function HeroSection({ locale }: { locale: Locale }) {
               </p>
               <h1
                 id="hero-heading"
-                className="text-balance font-display text-4xl font-bold text-foreground sm:text-5xl lg:text-6xl"
+                className="text-balance font-display text-4xl font-extrabold text-foreground sm:text-5xl lg:text-6xl"
               >
                 <TypewriterText phrases={[...profile.roles[locale]]} />
               </h1>
@@ -62,13 +63,16 @@ export async function HeroSection({ locale }: { locale: Locale }) {
             </>
           }
           image={
-            // Portrait placeholder — no photo asset exists yet (Phase 3's
-            // "Out of scope"); swap for next/image once one lands.
             <GradientRing className="flex size-56 items-center justify-center sm:size-72">
-              <div className="relative flex size-full items-center justify-center rounded-full bg-gradient-to-br from-(--gradient-from) to-(--gradient-to) p-1.5 shadow-[0_0_60px_-15px_var(--glow)]">
-                <div className="flex size-full items-center justify-center rounded-full bg-muted font-display text-6xl font-bold text-muted-foreground sm:text-7xl">
-                  {profile.alias.charAt(0)}
-                </div>
+              <div className="relative size-full rounded-full bg-linear-to-br from-(--gradient-from) to-(--gradient-to) p-1.5 shadow-[0_0_60px_-15px_var(--glow)]">
+                <Image
+                  src="/avatar-hero.jpg"
+                  alt={profile.displayName}
+                  fill
+                  sizes="(min-width: 640px) 288px, 224px"
+                  className="rounded-full object-cover"
+                  priority
+                />
               </div>
             </GradientRing>
           }

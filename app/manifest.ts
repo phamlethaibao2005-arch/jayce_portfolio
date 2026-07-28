@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Jayce (Phạm Lê Thái Bảo) — Portfolio",
     short_name: "Jayce",
-    description: "Personal portfolio of Jayce (Pham Le Thai Bao), a full-stack developer.",
+    description: "Personal portfolio of Jayce (Pham Le Thai Bao), a software & AI engineer.",
     start_url: "/",
     display: "standalone",
     background_color: "#0b0f1a",

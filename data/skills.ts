@@ -1,79 +1,101 @@
 import {
+  SiJavascript,
+  SiTypescript,
+  SiCplusplus,
+  SiPython,
   SiReact,
   SiNextdotjs,
-  SiTypescript,
-  SiJavascript,
-  SiHtml5,
-  SiCss,
   SiTailwindcss,
+  SiVite,
   SiNodedotjs,
-  SiPhp,
+  SiExpress,
+  SiPostgresql,
+  SiMongodb,
+  SiRedis,
+  SiFirebase,
+  SiSupabase,
+  SiGooglegemini,
+  SiAnthropic,
   SiGit,
   SiDocker,
   SiPostman,
-  SiVite,
-  SiNginx,
-  SiMysql,
-  SiPostgresql,
-  SiMongodb,
-  SiFirebase,
+  SiVercel,
 } from "react-icons/si";
 import { Code2 } from "lucide-react";
 import type { SkillCategory, TechId, Skill } from "./types";
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
+    id: "languages",
+    title: { en: "Languages", vi: "Ngôn ngữ" },
+    skills: [
+      { id: "javascript", label: "JavaScript", icon: SiJavascript, level: "proficient", color: "#E3A324" },
+      { id: "typescript", label: "TypeScript", icon: SiTypescript, level: "proficient", color: "#3178C6" },
+      { id: "cpp", label: "C++", icon: SiCplusplus, level: "familiar", color: "#00599C" },
+      { id: "python", label: "Python", icon: SiPython, level: "familiar", color: "#3776AB" },
+    ],
+  },
+  {
     id: "frontend",
     title: { en: "Frontend", vi: "Frontend" },
     skills: [
-      { id: "html", label: "HTML", icon: SiHtml5, level: "proficient" },
-      { id: "css", label: "CSS", icon: SiCss, level: "proficient" },
-      { id: "tailwindcss", label: "Tailwind CSS", icon: SiTailwindcss, level: "proficient" },
-      { id: "javascript", label: "JavaScript", icon: SiJavascript, level: "proficient" },
-      { id: "typescript", label: "TypeScript", icon: SiTypescript, level: "familiar" },
-      { id: "react", label: "React", icon: SiReact, level: "proficient" },
-      { id: "nextjs", label: "Next.js", icon: SiNextdotjs, level: "proficient" },
+      { id: "react", label: "React", icon: SiReact, level: "proficient", color: "#61DAFB" },
+      { id: "nextjs", label: "Next.js", icon: SiNextdotjs, level: "proficient", color: "#6B7280" },
+      { id: "tailwindcss", label: "Tailwind CSS", icon: SiTailwindcss, level: "proficient", color: "#06B6D4" },
+      { id: "vite", label: "Vite", icon: SiVite, level: "proficient", color: "#646CFF" },
     ],
   },
   {
     id: "backend",
-    title: { en: "Backend", vi: "Backend" },
+    title: { en: "Backend & APIs", vi: "Backend & API" },
     skills: [
-      { id: "nodejs", label: "Node.js", icon: SiNodedotjs, level: "familiar" },
-      { id: "php", label: "PHP", icon: SiPhp, level: "familiar" },
+      { id: "nodejs", label: "Node.js", icon: SiNodedotjs, level: "proficient", color: "#8CC84B" },
+      { id: "express", label: "Express", icon: SiExpress, level: "familiar", color: "#6B7280" },
       // react-icons/si has no dedicated "REST API" mark — Code2 stands in.
-      { id: "rest-api", label: "REST API", icon: Code2, level: "proficient" },
-    ],
-  },
-  {
-    id: "mobile",
-    title: { en: "Mobile", vi: "Di động" },
-    skills: [
-      // react-icons/si has no separate "React Native" mark — reuse SiReact.
-      { id: "react-native", label: "React Native", icon: SiReact, level: "proficient" },
+      { id: "rest-api", label: "REST API", icon: Code2, level: "proficient", color: "#14B8A6" },
     ],
   },
   {
     id: "database",
-    title: { en: "Database", vi: "Cơ sở dữ liệu" },
+    title: { en: "Databases", vi: "Cơ sở dữ liệu" },
     skills: [
-      { id: "mysql", label: "MySQL", icon: SiMysql, level: "familiar" },
-      { id: "postgresql", label: "PostgreSQL", icon: SiPostgresql, level: "familiar" },
-      { id: "mongodb", label: "MongoDB", icon: SiMongodb, level: "familiar" },
-      { id: "firebase", label: "Firebase", icon: SiFirebase, level: "proficient" },
+      { id: "postgresql", label: "PostgreSQL", icon: SiPostgresql, level: "proficient", color: "#4169E1" },
+      { id: "mongodb", label: "MongoDB", icon: SiMongodb, level: "familiar", color: "#47A248" },
+      { id: "redis", label: "Redis", icon: SiRedis, level: "familiar", color: "#DC382D" },
+      { id: "firebase", label: "Firebase", icon: SiFirebase, level: "proficient", color: "#FFCA28" },
+      { id: "supabase", label: "Supabase", icon: SiSupabase, level: "familiar", color: "#3ECF8E" },
+    ],
+  },
+  {
+    id: "ai",
+    title: { en: "AI & LLM Tools", vi: "AI & Công cụ LLM" },
+    skills: [
+      { id: "gemini", label: "Google Gemini", icon: SiGooglegemini, level: "proficient", color: "#8B5CF6" },
+      { id: "anthropic", label: "Claude", icon: SiAnthropic, level: "familiar", color: "#D97757" },
+      // react-icons/si has no OpenAI mark in this version — Code2 stands in.
+      { id: "openai-codex", label: "OpenAI Codex", icon: Code2, level: "familiar", color: "#10A37F" },
     ],
   },
   {
     id: "tools",
-    title: { en: "Tools", vi: "Công cụ" },
+    title: { en: "Tools & Platforms", vi: "Công cụ & Nền tảng" },
     skills: [
-      { id: "git", label: "Git", icon: SiGit, level: "proficient" },
-      { id: "docker", label: "Docker", icon: SiDocker, level: "familiar" },
-      { id: "postman", label: "Postman", icon: SiPostman, level: "proficient" },
-      { id: "vite", label: "Vite", icon: SiVite, level: "proficient" },
-      { id: "nginx", label: "Nginx", icon: SiNginx, level: "familiar" },
+      { id: "git", label: "Git / GitHub", icon: SiGit, level: "proficient", color: "#F05032" },
       // react-icons/si has no VS Code mark in this version — Code2 stands in.
-      { id: "vscode", label: "VS Code", icon: Code2, level: "proficient" },
+      { id: "vscode", label: "VS Code", icon: Code2, level: "proficient", color: "#007ACC" },
+      { id: "postman", label: "Postman", icon: SiPostman, level: "proficient", color: "#FF6C37" },
+      { id: "docker", label: "Docker", icon: SiDocker, level: "familiar", color: "#2496ED" },
+      { id: "vercel", label: "Vercel", icon: SiVercel, level: "proficient", color: "#6B7280" },
+    ],
+  },
+  {
+    id: "concepts",
+    title: { en: "Core Concepts", vi: "Kiến thức nền tảng" },
+    skills: [
+      // No brand marks for these — Code2 stands in as a generic concept icon.
+      { id: "oop-dsa", label: "OOP & Data Structures", icon: Code2, level: "proficient", color: "#F59E0B" },
+      { id: "auth-typesafe", label: "Auth & Type-Safe Dev", icon: Code2, level: "proficient", color: "#10B981" },
+      { id: "concurrency", label: "Concurrency Control", icon: Code2, level: "proficient", color: "#EF4444" },
     ],
   },
 ];

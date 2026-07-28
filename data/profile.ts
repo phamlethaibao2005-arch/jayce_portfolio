@@ -5,10 +5,10 @@ export const profile = {
   alias: "Jayce",
   displayName: "Jayce (Phạm Lê Thái Bảo)",
   roles: {
-    en: ["Full-Stack Developer", "App Developer", "Problem Solver"],
+    en: ["Software Engineer", "AI Engineer", "Problem Solver"],
     vi: [
-      "Lập trình viên Full-Stack",
-      "Lập trình viên Ứng dụng",
+      "Kỹ sư Phần mềm",
+      "Kỹ sư AI",
       "Người giải quyết vấn đề",
     ],
   },
@@ -36,13 +36,13 @@ export const profile = {
     { id: "instagram", url: "https://instagram.com/polotobo_/" },
     { id: "email", url: "mailto:pbao55185@gmail.com" },
   ],
-  cvPath: "/cv/jayce-pham-cv.pdf",
+  cvPath: "/cv/pham-le-thai-bao-cv.pdf",
   openToWork: true,
   facts: [
     { en: "📍 Ho Chi Minh City", vi: "📍 TP. Hồ Chí Minh" },
     { en: "🎓 HCMUS, 2023–2027", vi: "🎓 HCMUS, 2023–2027" },
     { en: "💼 Open to work", vi: "💼 Sẵn sàng nhận việc" },
-    { en: "☕ Coffee lover", vi: "☕ Yêu cà phê" },
+    { en: "💻 Coding enthusiast", vi: "💻 Đam mê coding" },
   ],
   funFacts: [],
 } as const satisfies Profile;

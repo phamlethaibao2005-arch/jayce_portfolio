@@ -2,7 +2,6 @@ import { Type } from "@google/genai";
 import { SECTION_IDS } from "@/lib/constants";
 import { CHAT_INTENTS } from "./schema";
 
-// Single place to bump the model — see spec 07 §5.1.
 export const CHAT_MODEL = "gemini-2.5-flash";
 
 // Flattened equivalent of botReplySchema's discriminated union — Gemini's

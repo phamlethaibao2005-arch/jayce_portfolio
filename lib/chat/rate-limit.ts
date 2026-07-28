@@ -6,7 +6,6 @@ const PER_HOUR_LIMIT = 60;
 type Bucket = { timestamps: number[] };
 
 // In-memory sliding window per IP. Good enough for a single serverless
-// instance; resets on cold start (accepted trade-off — see spec 07 §5.3).
 // Upgrade path if this ever matters: Upstash Redis, same call signature.
 const buckets = new Map<string, Bucket>();
 

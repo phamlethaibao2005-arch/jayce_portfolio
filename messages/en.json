@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Jayce (Phạm Lê Thái Bảo) — Portfolio",
-    "description": "Personal portfolio of Jayce (Pham Le Thai Bao), a full-stack developer."
+    "description": "Personal portfolio of Jayce (Pham Le Thai Bao), a software & AI engineer."
   },
   "notFound": {
     "title": "Looks like this page took a wrong turn.",
@@ -28,13 +28,13 @@
     "switchTo": "Switch to {locale, select, en {English} vi {Vietnamese} other {}}"
   },
   "footer": {
-    "tagline": "Full-Stack Developer crafting clean, thoughtful web experiences.",
+    "tagline": "Software & AI Engineer crafting clean, thoughtful digital experiences.",
     "backToTop": "Back to top",
     "copyright": "© {year} Jayce (Phạm Lê Thái Bảo)"
   },
   "hero": {
     "greeting": "Hello, I'm",
-    "subtitle": "I design and build complete digital experiences — from clean front-end interfaces to robust back-end systems.",
+    "subtitle": "I design and build production-ready software — from full-stack web apps to AI-powered features — turning complex problems into working systems.",
     "cta": {
       "work": "View my work",
       "cv": "Download CV"
@@ -44,7 +44,7 @@
   "about": {
     "eyebrow": "01 · About",
     "title": "About Me",
-    "body": "I'm a full-stack developer who enjoys turning complex problems into clean, user-friendly digital experiences. My journey started at the University of Science, VNU-HCM, where a curiosity for how things work grew into a habit of building — from intuitive front-ends with React to reliable back-ends with Node.js and Firebase. I like owning a solution end to end and watching it come to life, and I'm always open to new projects and teams to learn from.",
+    "body": "I'm a software engineer who enjoys combining modern web technologies with AI to build production-ready applications. My journey started at the University of Science, VNU-HCM, where a strong foundation in object-oriented programming and data structures and algorithms grew into a habit of shipping real systems — from full-stack apps in Next.js and TypeScript to AI-powered features built with Gemini and other LLMs. I like owning a solution end to end and watching it come to life, and I'm always open to new projects and teams to learn from.",
     "missionLabel": "Mission",
     "mission": "Use the skills I have to build clean, scalable products, and keep learning to solve real problems.",
     "visionLabel": "Vision",
@@ -61,7 +61,7 @@
   "skills": {
     "eyebrow": "03 · Toolbox",
     "title": "Skills",
-    "intro": "I turn requirements into clean, efficient, and scalable code. Here's what I build with.",
+    "intro": "I turn requirements into clean, efficient, and scalable code — from full-stack apps to AI-powered features. Here's what I build with.",
     "softSkillsHeading": "Soft skills",
     "softSkills": [
       "Problem Solving",

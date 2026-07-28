@@ -12,10 +12,10 @@ type RevealProps = {
 };
 
 const OFFSETS: Record<RevealDirection, { x?: number; y?: number }> = {
-  up: { y: 24 },
-  down: { y: -24 },
-  left: { x: 24 },
-  right: { x: -24 },
+  up: { y: 32 },
+  down: { y: -32 },
+  left: { x: 32 },
+  right: { x: -32 },
   none: {},
 };
 
@@ -32,7 +32,7 @@ export function Reveal({
       initial={{ opacity: 0, ...offset }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, ease: "easeOut", delay }}
+      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay }}
       className={className}
     >
       {children}

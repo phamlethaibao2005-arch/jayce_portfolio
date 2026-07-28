@@ -2,37 +2,34 @@ import type { TimelineItem } from "./types";
 
 export const EXPERIENCE: TimelineItem[] = [
   {
-    id: "capstone-2025",
+    id: "unihub-2026",
     kind: "work",
-    period: "2025",
+    period: "Mar 2026 – May 2026",
     title: {
-      en: "Full-Stack Capstone Project",
-      vi: "Đồ án tốt nghiệp Full-Stack",
+      en: "Software & AI Engineer — UniHub Workshop",
+      vi: "Kỹ sư Phần mềm & AI — UniHub Workshop",
     },
-    org: {
-      en: "University of Science, VNU-HCM",
-      vi: "Trường ĐH Khoa học Tự nhiên, ĐHQG TP.HCM",
-    },
+    org: { en: "Personal Project", vi: "Dự án cá nhân" },
     description: {
-      en: "Led development of a full-stack web app for my capstone project — owned the system architecture, built the front-end (React, Tailwind CSS) and back-end (Node.js, Firebase), and shipped features like authentication and database management.",
-      vi: "Dẫn dắt phát triển một ứng dụng web full-stack cho đồ án tốt nghiệp — phụ trách kiến trúc hệ thống, xây dựng front-end (React, Tailwind CSS) và back-end (Node.js, Firebase), triển khai các tính năng như xác thực người dùng và quản lý cơ sở dữ liệu.",
+      en: "Engineered a production-grade platform for university-scale workshop registration, serving ~12,000 concurrent students across 24 universities. Designed a Modular Monolith with Clean Architecture, a zero-oversell seat reservation system using atomic Redis operations and PostgreSQL optimistic locking, VNPAY payment integration, an offline-first QR check-in system, and Gemini-powered PDF summarization.",
+      vi: "Xây dựng nền tảng đăng ký hội thảo quy mô toàn trường, phục vụ khoảng 12.000 sinh viên đồng thời tại 24 trường đại học. Thiết kế kiến trúc Modular Monolith theo Clean Architecture, hệ thống giữ chỗ zero-oversell bằng Redis và PostgreSQL optimistic locking, tích hợp thanh toán VNPAY, hệ thống check-in QR offline-first, cùng tính năng tóm tắt PDF bằng Gemini.",
     },
-    tech: ["react", "nodejs", "firebase", "tailwindcss"],
+    tech: ["nextjs", "typescript", "postgresql", "redis", "vercel"],
   },
   {
-    id: "freelance-2024",
+    id: "ai-interview-2025",
     kind: "work",
-    period: "2024",
+    period: "Jan 2025 – Apr 2025",
     title: {
-      en: "Freelance Web Developer",
-      vi: "Lập trình viên Web Freelance",
+      en: "Full-Stack & AI Engineer — AI Interview Platform",
+      vi: "Kỹ sư Full-Stack & AI — AI Interview Platform",
     },
-    org: { en: "Upwork / Freelance", vi: "Upwork / Tự do" },
+    org: { en: "Personal Project", vi: "Dự án cá nhân" },
     description: {
-      en: "Worked directly with clients to build responsive, user-friendly websites — from requirements and design mockups to deployment, using modern web tooling to deliver quality on schedule.",
-      vi: "Làm việc trực tiếp với khách hàng để xây dựng các trang web responsive, thân thiện với người dùng — từ thu thập yêu cầu, thiết kế mockup đến triển khai, sử dụng công cụ web hiện đại để đảm bảo chất lượng đúng tiến độ.",
+      en: "Built a full-stack AI-powered mock interview platform with real-time voice interviews, auto-generated role-specific questions, and structured multi-dimensional feedback across communication, technical knowledge, problem-solving, role fit, and confidence. Designed a scalable Firestore data model with secure Firebase Auth flows and end-to-end type-safe APIs.",
+      vi: "Xây dựng nền tảng phỏng vấn thử bằng AI với phỏng vấn giọng nói thời gian thực, tự sinh câu hỏi theo vai trò, và phản hồi có cấu trúc trên nhiều tiêu chí: giao tiếp, kiến thức chuyên môn, giải quyết vấn đề, sự phù hợp vai trò và sự tự tin. Thiết kế mô hình dữ liệu Firestore có thể mở rộng cùng xác thực Firebase Auth và API type-safe toàn trình.",
     },
-    tech: ["html", "css", "javascript"],
+    tech: ["nextjs", "typescript", "firebase"],
   },
   {
     id: "hcmus-2023",
@@ -47,8 +44,8 @@ export const EXPERIENCE: TimelineItem[] = [
       vi: "ĐH Khoa học Tự nhiên, ĐHQG TP.HCM",
     },
     description: {
-      en: "Coursework spanning software engineering, databases, and web/mobile development, with a growing focus on full-stack architecture.",
-      vi: "Chương trình học trải rộng từ kỹ thuật phần mềm, cơ sở dữ liệu đến phát triển web/di động, với trọng tâm ngày càng rõ về kiến trúc full-stack.",
+      en: "Coursework spanning object-oriented programming, data structures and algorithms, databases, and web development, with a growing focus on full-stack and AI-powered systems.",
+      vi: "Chương trình học trải rộng từ lập trình hướng đối tượng, cấu trúc dữ liệu & giải thuật, cơ sở dữ liệu đến phát triển web, với trọng tâm ngày càng rõ về hệ thống full-stack và ứng dụng AI.",
     },
   },
   {
@@ -64,9 +61,9 @@ export const EXPERIENCE: TimelineItem[] = [
       vi: "Bài tập lớn & Dự án cá nhân",
     },
     description: {
-      en: "Built several web and mobile applications through coursework and personal projects — practicing the full development lifecycle, version control with Git, and turning theory into working software.",
-      vi: "Xây dựng nhiều ứng dụng web và di động qua các bài tập lớn và dự án cá nhân — thực hành trọn vẹn vòng đời phát triển phần mềm, quản lý phiên bản với Git, và biến lý thuyết thành phần mềm hoạt động thực tế.",
+      en: "Built several software projects through coursework and personal practice — sharpening algorithmic problem-solving through competitive coding and LeetCode, and practicing the full development lifecycle with Git.",
+      vi: "Xây dựng nhiều dự án phần mềm qua bài tập lớn và luyện tập cá nhân — rèn luyện tư duy giải thuật qua lập trình thi đấu và LeetCode, đồng thời thực hành trọn vẹn vòng đời phát triển phần mềm với Git.",
     },
-    tech: ["react-native", "typescript", "git"],
+    tech: ["typescript", "git"],
   },
 ];

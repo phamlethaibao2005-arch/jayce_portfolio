@@ -12,27 +12,33 @@ export type Social = {
 };
 
 export type TechId =
-  | "html"
-  | "css"
-  | "tailwindcss"
   | "javascript"
   | "typescript"
+  | "cpp"
+  | "python"
+  | "tailwindcss"
   | "react"
   | "nextjs"
+  | "vite"
   | "nodejs"
-  | "php"
+  | "express"
   | "rest-api"
-  | "react-native"
-  | "mysql"
   | "postgresql"
   | "mongodb"
+  | "redis"
   | "firebase"
+  | "supabase"
+  | "gemini"
+  | "anthropic"
+  | "openai-codex"
   | "git"
   | "docker"
   | "postman"
-  | "vite"
-  | "nginx"
-  | "vscode";
+  | "vercel"
+  | "vscode"
+  | "oop-dsa"
+  | "auth-typesafe"
+  | "concurrency";
 
 export type SkillLevel = "proficient" | "familiar";
 
@@ -41,6 +47,8 @@ export type Skill = {
   label: string;
   icon: IconType;
   level: SkillLevel;
+  /** Brand hex color, used to color the icon in the skills marquee. */
+  color: string;
 };
 
 export type SkillCategory = {
