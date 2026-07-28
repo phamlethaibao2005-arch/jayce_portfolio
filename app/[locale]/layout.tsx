@@ -11,6 +11,8 @@ import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ChatWidgetLoader } from "@/components/chatbot/chat-widget-loader";
+import { profile } from "@/data/profile";
+import { SITE_URL } from "@/lib/site";
 import "../globals.css";
 
 const inter = Inter({
@@ -68,6 +70,24 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    metadataBase: new URL(SITE_URL),
+    alternates: {
+      canonical: `/${locale}`,
+      languages: { en: "/en", vi: "/vi", "x-default": "/en" },
+    },
+    openGraph: {
+      title: t("title"),
+      description: t("description"),
+      url: `/${locale}`,
+      siteName: t("title"),
+      locale: locale === "en" ? "en_US" : "vi_VN",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("title"),
+      description: t("description"),
+    },
   };
 }
 
@@ -87,6 +107,17 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const t = await getTranslations("nav");
 
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.name,
+    alternateName: profile.alias,
+    jobTitle: profile.roles[locale][0],
+    url: `${SITE_URL}/${locale}`,
+    sameAs: profile.socials.filter((s) => s.id !== "email").map((s) => s.url),
+    alumniOf: profile.education.school[locale],
+  };
+
   return (
     <html
       lang={locale}
@@ -94,6 +125,12 @@ export default async function LocaleLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <NextIntlClientProvider>
             <TooltipProvider>
