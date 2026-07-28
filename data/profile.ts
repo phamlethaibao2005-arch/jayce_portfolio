@@ -38,6 +38,11 @@ export const profile = {
   ],
   cvPath: "/cv/jayce-pham-cv.pdf",
   openToWork: true,
-  facts: [],
+  facts: [
+    { en: "📍 Ho Chi Minh City", vi: "📍 TP. Hồ Chí Minh" },
+    { en: "🎓 HCMUS, 2023–2027", vi: "🎓 HCMUS, 2023–2027" },
+    { en: "💼 Open to work", vi: "💼 Sẵn sàng nhận việc" },
+    { en: "☕ Coffee lover", vi: "☕ Yêu cà phê" },
+  ],
   funFacts: [],
 } as const satisfies Profile;
