@@ -2,14 +2,12 @@ import { getTranslations } from "next-intl/server";
 import { Download, ChevronDown } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { SocialLinks } from "@/components/layout/social-links";
+import { TypewriterText } from "@/components/effects/typewriter-text";
 import { profile } from "@/data/profile";
 import type { Locale } from "@/data/types";
 
 export async function HeroSection({ locale }: { locale: Locale }) {
   const t = await getTranslations("hero");
-  // spec 06 §4.1's TypewriterText (role-rotation typing effect) is deferred
-  // to Phase 4 — join roles statically for now as a readable placeholder.
-  const roles = profile.roles[locale].join(" · ");
 
   return (
     <section
@@ -26,7 +24,7 @@ export async function HeroSection({ locale }: { locale: Locale }) {
             {t("greeting")} {profile.displayName}
           </p>
           <h1 className="text-balance font-display text-4xl font-bold text-foreground sm:text-5xl lg:text-6xl">
-            {roles}
+            <TypewriterText phrases={[...profile.roles[locale]]} />
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-pretty text-muted-foreground lg:mx-0">
             {t("subtitle")}
