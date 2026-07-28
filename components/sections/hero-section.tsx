@@ -3,6 +3,7 @@ import { Download, ChevronDown } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { SocialLinks } from "@/components/layout/social-links";
 import { TypewriterText } from "@/components/effects/typewriter-text";
+import { HeroBackground } from "@/components/effects/hero-background";
 import { profile } from "@/data/profile";
 import type { Locale } from "@/data/types";
 
@@ -14,10 +15,7 @@ export async function HeroSection({ locale }: { locale: Locale }) {
       id="hero"
       className="relative flex min-h-[100svh] items-center overflow-hidden pt-16"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_20%,color-mix(in_oklch,var(--gradient-from),transparent_85%),transparent_60%),radial-gradient(circle_at_80%_70%,color-mix(in_oklch,var(--gradient-to),transparent_88%),transparent_55%)]"
-      />
+      <HeroBackground />
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-8">
         <div className="order-2 text-center lg:order-1 lg:text-left">
           <p className="mb-3 font-mono text-sm font-medium text-primary">
