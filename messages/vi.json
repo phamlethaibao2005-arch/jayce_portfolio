@@ -116,5 +116,25 @@
       "success": "Đã gửi tin nhắn — tôi sẽ phản hồi sớm nhất có thể!",
       "error": "Đã có lỗi xảy ra. Vui lòng thử lại hoặc gửi email trực tiếp cho tôi."
     }
+  },
+  "chat": {
+    "title": "Trợ lý AI của Jayce",
+    "greeting": "Chào bạn! Mình là trợ lý AI của Jayce. Hỏi mình bất cứ điều gì về kỹ năng, dự án, hoặc cách liên hệ với Jayce nhé.",
+    "defaultSuggestions": [
+      "Kỹ năng nổi bật của bạn là gì?",
+      "Cho mình xem các dự án của bạn",
+      "Làm sao để thuê bạn?"
+    ],
+    "inputPlaceholder": "Hỏi mình bất cứ điều gì...",
+    "clear": "Xoá đoạn chat",
+    "retry": "Thử lại",
+    "actions": {
+      "takeMeThere": "Đưa tôi tới đó"
+    },
+    "errors": {
+      "upstream": "Trợ lý đang gặp trục trặc, thử lại sau ít phút nhé.",
+      "rateLimited": "Bạn hỏi nhanh quá, đợi {seconds} giây nhé.",
+      "network": "Có vẻ bạn đang mất kết nối mạng."
+    }
   }
 }

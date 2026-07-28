@@ -116,5 +116,25 @@
       "success": "Message sent — I'll get back to you soon!",
       "error": "Something went wrong. Please try again or email me directly."
     }
+  },
+  "chat": {
+    "title": "Jayce's AI Assistant",
+    "greeting": "Hi! I'm Jayce's AI assistant. Ask me anything about his skills, projects, or how to get in touch.",
+    "defaultSuggestions": [
+      "What are your top skills?",
+      "Show me your projects",
+      "How can I hire you?"
+    ],
+    "inputPlaceholder": "Ask me anything...",
+    "clear": "Clear chat",
+    "retry": "Retry",
+    "actions": {
+      "takeMeThere": "Take me there"
+    },
+    "errors": {
+      "upstream": "The assistant is having trouble right now — please try again in a bit.",
+      "rateLimited": "You're asking a bit fast — please wait {seconds}s.",
+      "network": "Looks like you're offline."
+    }
   }
 }
