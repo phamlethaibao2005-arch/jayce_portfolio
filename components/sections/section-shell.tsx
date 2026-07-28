@@ -17,8 +17,14 @@ export function SectionShell({
   className,
   children,
 }: SectionShellProps) {
+  const headingId = `${id}-heading`;
+
   return (
-    <section id={id} className={cn("scroll-mt-24 py-24 sm:py-32", className)}>
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={cn("scroll-mt-24 py-24 sm:py-32", className)}
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mb-12 text-center sm:mb-16">
@@ -27,7 +33,10 @@ export function SectionShell({
                 {eyebrow}
               </p>
             )}
-            <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
+            <h2
+              id={headingId}
+              className="font-display text-3xl font-bold text-foreground sm:text-4xl"
+            >
               {title}
             </h2>
           </div>

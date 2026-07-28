@@ -17,6 +17,7 @@ export async function HeroSection({ locale }: { locale: Locale }) {
   return (
     <section
       id="hero"
+      aria-labelledby="hero-heading"
       className="relative flex min-h-[100svh] items-center overflow-hidden pt-16"
     >
       <HeroBackground />
@@ -29,7 +30,10 @@ export async function HeroSection({ locale }: { locale: Locale }) {
               <p className="mb-3 font-mono text-sm font-medium text-primary">
                 {t("greeting")} {profile.displayName}
               </p>
-              <h1 className="text-balance font-display text-4xl font-bold text-foreground sm:text-5xl lg:text-6xl">
+              <h1
+                id="hero-heading"
+                className="text-balance font-display text-4xl font-bold text-foreground sm:text-5xl lg:text-6xl"
+              >
                 <TypewriterText phrases={[...profile.roles[locale]]} />
               </h1>
               <p className="mx-auto mt-5 max-w-xl text-pretty text-muted-foreground lg:mx-0">
