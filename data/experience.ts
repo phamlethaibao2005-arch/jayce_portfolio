@@ -2,6 +2,21 @@ import type { TimelineItem } from "./types";
 
 export const EXPERIENCE: TimelineItem[] = [
   {
+    id: "da-nang-nest-2026",
+    kind: "work",
+    period: "Jun 2026 – Jul 2026",
+    title: {
+      en: "Full-Stack Engineer — DaNang Nest",
+      vi: "Kỹ sư Full-Stack — DaNang Nest",
+    },
+    org: { en: "Personal Project", vi: "Dự án cá nhân" },
+    description: {
+      en: "Built a curated luxury apartment rental platform for Đà Nẵng, connecting expats and professionals with 138 quality-checked residences across 7 districts. Implemented private tour scheduling, bilingual (EN/VI) contracts, and transparent pricing, backed by a PostgreSQL data layer and deployed via Docker on Vercel.",
+      vi: "Xây dựng nền tảng cho thuê căn hộ cao cấp tại Đà Nẵng, kết nối người nước ngoài và chuyên gia với 138 căn hộ đã được kiểm định chất lượng trên 7 quận. Triển khai lịch xem nhà riêng, hợp đồng song ngữ (Anh/Việt) và bảng giá minh bạch, với nền tảng dữ liệu PostgreSQL và triển khai bằng Docker trên Vercel.",
+    },
+    tech: ["nextjs", "typescript", "postgresql", "docker", "vercel"],
+  },
+  {
     id: "unihub-2026",
     kind: "work",
     period: "Mar 2026 – May 2026",

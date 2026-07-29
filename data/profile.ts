@@ -36,7 +36,7 @@ export const profile = {
     { id: "instagram", url: "https://instagram.com/polotobo_/" },
     { id: "email", url: "mailto:pbao55185@gmail.com" },
   ],
-  cvPath: "/cv/pham-le-thai-bao-cv.pdf",
+  cvPath: "/cv/pham-le-thai-bao.pdf",
   openToWork: true,
   facts: [
     { en: "📍 Ho Chi Minh City", vi: "📍 TP. Hồ Chí Minh" },
@@ -44,5 +44,7 @@ export const profile = {
     { en: "💼 Open to work", vi: "💼 Sẵn sàng nhận việc" },
     { en: "💻 Coding enthusiast", vi: "💻 Đam mê coding" },
   ],
-  funFacts: [],
+  funFacts: [
+    { en: "I love playing pool and coding", vi: "Thích chơi billiards và lập trình" },
+  ],
 } as const satisfies Profile;
