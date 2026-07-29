@@ -36,7 +36,7 @@ export const PROJECTS: Project[] = [
     },
     image: "/images/projects/da-nang-nest.png",
     tech: ["nextjs", "typescript", "postgresql", "docker", "vercel"],
-    liveUrl: "https://da-nang-nest.vercel.app/",
+    liveUrl: "https://www.danangnest-apartment.com/",
     repoUrl: "https://github.com/phamlethaibao2005-arch/DaNang_Nest",
     year: 2026,
   },
