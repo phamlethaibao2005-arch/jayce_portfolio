@@ -1,9 +1,13 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { getTranslations } from "next-intl/server";
+import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { TiltCard } from "@/components/effects/tilt-card";
+import { BorderBeam } from "@/components/effects/border-beam";
 import { SKILLS_BY_ID } from "@/data/skills";
 import type { Locale, Project } from "@/data/types";
 
@@ -19,16 +23,61 @@ export async function ProjectCard({
   const t = await getTranslations("projects");
   const visibleTech = project.tech.slice(0, MAX_TECH_BADGES);
   const extraTech = project.tech.length - visibleTech.length;
+  // Falls back to the gradient placeholder for any project added before its
+  // screenshot lands in public/images/projects/.
+  const hasScreenshot = existsSync(join(process.cwd(), "public", project.image));
+  const hasVideo = Boolean(
+    project.video && existsSync(join(process.cwd(), "public", project.video))
+  );
 
   return (
     <TiltCard className="h-full">
-      <Card className="group h-full overflow-hidden pt-0">
-        {/* Screenshot placeholder — project.image points at a real path
-            (spec 08 §6 convention) but no screenshot file exists yet. */}
-        <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-(--gradient-from)/20 to-(--gradient-to)/20">
-          <div className="flex size-full items-center justify-center px-4 text-center font-display text-2xl font-bold text-primary/30 transition-transform duration-300 group-hover:scale-105 sm:text-3xl">
-            {project.title}
-          </div>
+      <Card className="group relative h-full overflow-hidden pt-0">
+        <BorderBeam />
+        {/* Stretched-link overlay: makes the whole card open liveUrl, while
+            staying under the (position:relative) repo link below so that
+            link keeps its own click target. */}
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={project.title}
+            className="absolute inset-0"
+          />
+        )}
+        <div className="pointer-events-none relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-(--gradient-from)/20 to-(--gradient-to)/20">
+          {hasVideo ? (
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              poster={hasScreenshot ? project.image : undefined}
+              className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            >
+              <source src={project.video} type="video/mp4" />
+            </video>
+          ) : hasScreenshot ? (
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex size-full items-center justify-center px-4 text-center font-display text-2xl font-bold text-primary/30 transition-transform duration-300 group-hover:scale-105 sm:text-3xl">
+              {project.title}
+            </div>
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          {project.liveUrl && (
+            <div className="absolute inset-x-0 bottom-0 flex translate-y-2 items-center gap-1 p-3 text-sm font-medium text-foreground opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+              {t("viewProject")}
+              <ExternalLink className="size-3.5" />
+            </div>
+          )}
           {project.featured && (
             <Badge className="absolute right-3 top-3">{t("featured")}</Badge>
           )}
@@ -50,22 +99,17 @@ export async function ProjectCard({
           </div>
           <div className="mt-1 flex items-center gap-4 text-sm font-medium">
             {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-primary hover:underline"
-              >
+              <span className="inline-flex items-center gap-1 text-primary">
                 {t("viewProject")}
                 <ExternalLink className="size-3.5" />
-              </a>
+              </span>
             )}
             {project.repoUrl && (
               <a
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground"
+                className="relative inline-flex items-center gap-1 text-muted-foreground hover:text-foreground hover:underline"
               >
                 {t("sourceCode")}
                 <FaGithub className="size-3.5" />

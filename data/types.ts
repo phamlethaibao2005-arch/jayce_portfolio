@@ -79,6 +79,8 @@ export type Project = {
   title: string;
   description: Localized;
   image: string;
+  /** Optional looping preview clip, shown instead of `image` when present. */
+  video?: string;
   tech: TechId[];
   liveUrl?: string;
   repoUrl?: string;
