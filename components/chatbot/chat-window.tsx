@@ -88,7 +88,14 @@ export function ChatWindow({
         // is required so the fixed-height panel clips instead of growing
         // past it when ChatMessages' content is tall (it scrolls internally
         // instead — see chat-messages.tsx's min-h-0 fix).
-        className="flex h-(--chat-panel-h,92svh) flex-col gap-0 overflow-hidden p-0 sm:inset-auto! sm:left-auto! sm:bottom-24! sm:right-6! sm:h-140! sm:w-95 sm:rounded-2xl sm:border"
+        // Verified via the built CSS: `data-[side=bottom]:h-auto` (sheet.tsx)
+        // and our own height utility carry equal specificity, and without
+        // `!` the *later* one in the generated stylesheet wins the tie —
+        // which was `h-auto`, silently discarding our height and letting the
+        // panel grow/shrink to fit its content instead of staying fixed.
+        // `max-sm:` scopes it below the `sm:` breakpoint so it never fights
+        // the `sm:h-140!` desktop override for the same tie-break reason.
+        className="flex max-sm:h-(--chat-panel-h,92svh)! flex-col gap-0 overflow-hidden p-0 sm:inset-auto! sm:left-auto! sm:bottom-24! sm:right-6! sm:h-140! sm:w-95 sm:rounded-2xl sm:border"
       >
         <ChatHeader title={title} onClear={onClear} clearLabel={clearLabel} />
         <ChatMessages
