@@ -1,3 +1,6 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { ChatHeader } from "./chat-header";
 import { ChatMessages, type DisplayMessage } from "./chat-messages";
@@ -39,9 +42,42 @@ export function ChatWindow({
   inputPlaceholder: string;
   countdownSec?: number;
 }) {
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // `svh` alone doesn't cut it: in-app browsers (e.g. Facebook's) run their
+  // own WebView with top/bottom chrome bars that aren't always reflected
+  // correctly in `svh`/`dvh` — the panel's CSS height ends up taller than
+  // what's actually on screen, so its top (the header, with the clear/close
+  // buttons) renders above the visible area. Since the panel is `fixed`,
+  // not scrollable content, no swipe gesture can reach it. Measuring the
+  // real visible height via `visualViewport` and writing it as a CSS var
+  // sidesteps whatever that WebView's viewport units get wrong — `92svh`
+  // (see className below) is only the pre-JS fallback for first paint.
+  useLayoutEffect(() => {
+    if (!open) return;
+    const panel = panelRef.current;
+    if (!panel) return;
+
+    function syncHeight() {
+      const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+      panel!.style.setProperty("--chat-panel-h", `${viewportHeight * 0.92}px`);
+    }
+
+    syncHeight();
+    window.visualViewport?.addEventListener("resize", syncHeight);
+    window.addEventListener("resize", syncHeight);
+    window.addEventListener("orientationchange", syncHeight);
+    return () => {
+      window.visualViewport?.removeEventListener("resize", syncHeight);
+      window.removeEventListener("resize", syncHeight);
+      window.removeEventListener("orientationchange", syncHeight);
+    };
+  }, [open]);
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
+        ref={panelRef}
         side="bottom"
         showCloseButton={false}
         // The base `data-[side=bottom]:*` classes (sheet.tsx) set inset-x-0/
@@ -52,16 +88,7 @@ export function ChatWindow({
         // is required so the fixed-height panel clips instead of growing
         // past it when ChatMessages' content is tall (it scrolls internally
         // instead — see chat-messages.tsx's min-h-0 fix).
-        // `svh` (not `vh`) matters here: this panel is `fixed`, bottom-anchored,
-        // with a hard height. Plain `vh` on mobile is measured against the
-        // *largest* viewport (browser chrome hidden), so with the address bar
-        // visible the panel is taller than what's actually on screen — its
-        // top (the header, with the clear/close buttons) gets pushed above
-        // the visible area. Because the panel is fixed, not scrollable
-        // content, there's no swipe gesture that reveals it. `svh` is the
-        // smallest-viewport unit, matching hero-section.tsx's `min-h-[100svh]`
-        // fix for the same class of mobile viewport bug.
-        className="flex h-[92svh] flex-col gap-0 overflow-hidden p-0 sm:inset-auto! sm:left-auto! sm:bottom-24! sm:right-6! sm:h-140! sm:w-95 sm:rounded-2xl sm:border"
+        className="flex h-(--chat-panel-h,92svh) flex-col gap-0 overflow-hidden p-0 sm:inset-auto! sm:left-auto! sm:bottom-24! sm:right-6! sm:h-140! sm:w-95 sm:rounded-2xl sm:border"
       >
         <ChatHeader title={title} onClear={onClear} clearLabel={clearLabel} />
         <ChatMessages
