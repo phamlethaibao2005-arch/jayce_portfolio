@@ -12,6 +12,7 @@ export const PROJECTS: Project[] = [
     video: "/images/projects/unihub-workshop.mp4",
     tech: ["nextjs", "typescript", "postgresql", "redis", "vercel"],
     liveUrl: "https://unihub-workshop-gamma.vercel.app/",
+    repoUrl: "https://github.com/phamlethaibao2005-arch/Unihub-Workshop",
     featured: true,
     year: 2026,
   },
@@ -25,6 +26,7 @@ export const PROJECTS: Project[] = [
     image: "/images/projects/ai-interview-platform.png",
     tech: ["nextjs", "typescript", "firebase"],
     liveUrl: "https://ai-interview-mu-two.vercel.app/",
+    repoUrl: "https://github.com/JayceCoder21012005/AI_Interview",
     year: 2025,
   },
   {
@@ -37,7 +39,6 @@ export const PROJECTS: Project[] = [
     image: "/images/projects/da-nang-nest.png",
     tech: ["nextjs", "typescript", "postgresql", "docker", "vercel"],
     liveUrl: "https://www.danangnest-apartment.com/",
-    repoUrl: "https://github.com/phamlethaibao2005-arch/DaNang_Nest",
     year: 2026,
   },
 ];
