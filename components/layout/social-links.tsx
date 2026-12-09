@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { motion } from "motion/react";
-import { FaGithub, FaFacebook, FaInstagram, FaEnvelope } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaFacebook, FaInstagram, FaEnvelope } from "react-icons/fa";
 import type { IconType } from "react-icons";
 import { cn } from "@/lib/utils";
 import { profile } from "@/data/profile";
@@ -10,6 +10,7 @@ import type { SocialId } from "@/data/types";
 
 const ICONS: Record<SocialId, IconType> = {
   github: FaGithub,
+  linkedin: FaLinkedin,
   facebook: FaFacebook,
   instagram: FaInstagram,
   email: FaEnvelope,
@@ -17,6 +18,7 @@ const ICONS: Record<SocialId, IconType> = {
 
 const LABELS: Record<SocialId, string> = {
   github: "GitHub",
+  linkedin: "LinkedIn",
   facebook: "Facebook",
   instagram: "Instagram",
   email: "Email",
@@ -26,6 +28,7 @@ const LABELS: Record<SocialId, string> = {
 // is monochrome black/white) so it's intentionally omitted and falls back to
 // the theme foreground color instead.
 const BRAND_COLORS: Partial<Record<SocialId, string>> = {
+  linkedin: "#0A66C2",
   facebook: "#1877F2",
   instagram: "#E4405F",
   email: "#EA4335",

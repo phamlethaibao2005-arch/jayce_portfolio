@@ -7,7 +7,6 @@ import { FaGithub } from "react-icons/fa";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { TiltCard } from "@/components/effects/tilt-card";
 import { SKILLS_BY_ID } from "@/data/skills";
 import type { Locale, Project } from "@/data/types";
 
@@ -31,8 +30,7 @@ export async function ProjectCard({
   );
 
   return (
-    <TiltCard className="h-full">
-      <Card className="group relative h-full overflow-hidden pt-0">
+    <Card className="group relative h-full overflow-hidden pt-0 transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg hover:shadow-black/5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:hover:shadow-black/30">
         {/* Stretched-link overlay: makes the whole card open the project's
             detail page, while staying under the (position:relative) live and
             repo links below so those keep their own click targets. */}
@@ -49,7 +47,7 @@ export async function ProjectCard({
               muted
               playsInline
               poster={hasScreenshot ? project.image : undefined}
-              className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
             >
               <source src={project.video} type="video/mp4" />
             </video>
@@ -59,18 +57,13 @@ export async function ProjectCard({
               alt={project.title}
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
             />
           ) : (
-            <div className="flex size-full items-center justify-center px-4 text-center font-display text-2xl font-bold text-primary/30 transition-transform duration-300 group-hover:scale-105 sm:text-3xl">
+            <div className="flex size-full items-center justify-center px-4 text-center font-display text-2xl font-bold text-primary/30 transition-transform duration-700 ease-out group-hover:scale-[1.02] sm:text-3xl">
               {project.title}
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          <div className="absolute inset-x-0 bottom-0 flex translate-y-2 items-center gap-1 p-3 text-sm font-medium text-foreground opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-            {t("viewDetails")}
-            <ArrowUpRight className="size-3.5" />
-          </div>
           {project.featured && (
             <span className="absolute left-3 top-3 rounded-md bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground shadow-sm">
               {t("featured")}
@@ -121,7 +114,6 @@ export async function ProjectCard({
             )}
           </div>
         </CardContent>
-      </Card>
-    </TiltCard>
+    </Card>
   );
 }

@@ -4,7 +4,7 @@ import type { LucideIcon } from "lucide-react";
 export type Locale = "en" | "vi";
 export type Localized = Record<Locale, string>;
 
-export type SocialId = "github" | "facebook" | "instagram" | "email";
+export type SocialId = "github" | "linkedin" | "facebook" | "instagram" | "email";
 
 export type Social = {
   id: SocialId;
