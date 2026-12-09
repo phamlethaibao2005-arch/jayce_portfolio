@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { cn } from "@/lib/utils";
+import { useSectionHref } from "@/hooks/use-section-href";
 import { DesktopNav } from "./desktop-nav";
 import { MobileNav } from "./mobile-nav";
 import { LocaleSwitcher } from "./locale-switcher";
@@ -10,6 +11,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
   const { scrollY } = useScroll();
+  const sectionHref = useSectionHref();
   const [scrolled, setScrolled] = useState(() => scrollY.get() > 16);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -25,7 +27,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
-          href="#hero"
+          href={sectionHref("hero")}
           className="bg-gradient-to-r from-(--gradient-from) to-(--gradient-to) bg-clip-text font-display text-lg font-bold text-transparent"
         >
           JAYCE

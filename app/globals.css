@@ -72,6 +72,9 @@
   --gradient-from: oklch(0.55 0.19 262);
   --gradient-to: oklch(0.6 0.2 300);
   --glow: oklch(0.55 0.19 262 / 35%);
+  /* Trace waterfall series (validated: dataviz validate_palette, light). */
+  --trace-api: #257de0;
+  --trace-worker: #f47230;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -109,6 +112,9 @@
   --gradient-from: oklch(0.68 0.16 262);
   --gradient-to: oklch(0.7 0.18 300);
   --glow: oklch(0.68 0.16 262 / 45%);
+  /* Same hues stepped for the dark surface (validated, dark). */
+  --trace-api: #338ced;
+  --trace-worker: #e76624;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);

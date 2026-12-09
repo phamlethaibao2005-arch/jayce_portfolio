@@ -2,8 +2,9 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
+import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { TiltCard } from "@/components/effects/tilt-card";
@@ -34,18 +35,14 @@ export async function ProjectCard({
     <TiltCard className="h-full">
       <Card className="group relative h-full overflow-hidden pt-0">
         <BorderBeam />
-        {/* Stretched-link overlay: makes the whole card open liveUrl, while
-            staying under the (position:relative) repo link below so that
-            link keeps its own click target. */}
-        {project.liveUrl && (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={project.title}
-            className="absolute inset-0"
-          />
-        )}
+        {/* Stretched-link overlay: makes the whole card open the project's
+            detail page, while staying under the (position:relative) live and
+            repo links below so those keep their own click targets. */}
+        <Link
+          href={`/projects/${project.id}`}
+          aria-label={`${project.title} — ${t("viewDetails")}`}
+          className="absolute inset-0 z-[1]"
+        />
         <div className="pointer-events-none relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-(--gradient-from)/20 to-(--gradient-to)/20">
           {hasVideo ? (
             <video
@@ -72,12 +69,10 @@ export async function ProjectCard({
             </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          {project.liveUrl && (
-            <div className="absolute inset-x-0 bottom-0 flex translate-y-2 items-center gap-1 p-3 text-sm font-medium text-foreground opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-              {t("viewProject")}
-              <ExternalLink className="size-3.5" />
-            </div>
-          )}
+          <div className="absolute inset-x-0 bottom-0 flex translate-y-2 items-center gap-1 p-3 text-sm font-medium text-foreground opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+            {t("viewDetails")}
+            <ArrowUpRight className="size-3.5" />
+          </div>
           {project.featured && (
             <Badge className="absolute right-3 top-3">{t("featured")}</Badge>
           )}
@@ -97,19 +92,28 @@ export async function ProjectCard({
             ))}
             {extraTech > 0 && <Badge variant="outline">+{extraTech}</Badge>}
           </div>
-          <div className="mt-1 flex items-center gap-4 text-sm font-medium">
+          <div className="mt-1 flex flex-wrap items-center gap-4 text-sm font-medium">
+            <span className="inline-flex items-center gap-1 text-primary">
+              {t("viewDetails")}
+              <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </span>
             {project.liveUrl && (
-              <span className="inline-flex items-center gap-1 text-primary">
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative z-[2] inline-flex items-center gap-1 text-muted-foreground hover:text-foreground hover:underline"
+              >
                 {t("viewProject")}
                 <ExternalLink className="size-3.5" />
-              </span>
+              </a>
             )}
             {project.repoUrl && (
               <a
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative inline-flex items-center gap-1 text-muted-foreground hover:text-foreground hover:underline"
+                className="relative z-[2] inline-flex items-center gap-1 text-muted-foreground hover:text-foreground hover:underline"
               >
                 {t("sourceCode")}
                 <FaGithub className="size-3.5" />

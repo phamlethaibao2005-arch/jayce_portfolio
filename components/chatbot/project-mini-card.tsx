@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import type { Locale } from "@/data/types";
 
@@ -21,9 +21,7 @@ export function ProjectMiniCard({
       {projects.map((project) => (
         <a
           key={project.id}
-          href={project.liveUrl ?? project.repoUrl ?? "#projects"}
-          target={project.liveUrl || project.repoUrl ? "_blank" : undefined}
-          rel="noopener noreferrer"
+          href={`/${locale}/projects/${project.id}`}
           className="flex items-center gap-3 rounded-xl border border-border bg-background p-2.5 transition-colors hover:border-primary/50"
         >
           <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-(--gradient-from)/20 to-(--gradient-to)/20 font-display text-xs font-bold text-primary/60">
@@ -35,7 +33,7 @@ export function ProjectMiniCard({
               {project.description[locale]}
             </p>
           </div>
-          <ExternalLink className="size-3.5 shrink-0 text-muted-foreground" />
+          <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground" />
         </a>
       ))}
     </div>

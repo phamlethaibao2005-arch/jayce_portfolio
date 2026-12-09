@@ -1,15 +1,15 @@
 {
   "meta": {
     "title": "Jayce (Phạm Lê Thái Bảo) — Portfolio",
-    "description": "Trang portfolio cá nhân của Jayce (Phạm Lê Thái Bảo), kỹ sư Phần mềm & AI."
+    "description": "Portfolio cá nhân của Jayce (Phạm Lê Thái Bảo) — kỹ sư phần mềm thiên về back-end."
   },
   "notFound": {
-    "title": "Có vẻ trang này đã lạc đường mất rồi.",
-    "body": "Trang bạn đang tìm không tồn tại hoặc có thể đã được chuyển đi.",
+    "title": "Ồ, có vẻ bạn đã đi lạc rồi.",
+    "body": "Trang bạn tìm không tồn tại hoặc đã được chuyển sang địa chỉ khác.",
     "backHome": "Về trang chủ"
   },
   "nav": {
-    "skipToContent": "Bỏ qua để đến nội dung",
+    "skipToContent": "Chuyển đến nội dung chính",
     "primaryNavigation": "Điều hướng chính",
     "mobileNavigation": "Điều hướng di động",
     "openMenu": "Mở menu",
@@ -28,13 +28,13 @@
     "switchTo": "Chuyển sang {locale, select, en {tiếng Anh} vi {tiếng Việt} other {}}"
   },
   "footer": {
-    "tagline": "Kỹ sư Phần mềm & AI, xây dựng những trải nghiệm số gọn gàng và chỉn chu.",
+    "tagline": "Kỹ sư phần mềm thiên về back-end, xây dựng những hệ thống vẫn chạy đúng khi mọi thứ trục trặc.",
     "backToTop": "Về đầu trang",
     "copyright": "© {year} Jayce (Phạm Lê Thái Bảo)"
   },
   "hero": {
     "greeting": "Xin chào, tôi là",
-    "subtitle": "Tôi thiết kế và xây dựng phần mềm sẵn sàng sản xuất — từ ứng dụng web full-stack đến các tính năng tích hợp AI — biến vấn đề phức tạp thành hệ thống hoạt động thực tế.",
+    "subtitle": "Tôi thiết kế và xây dựng hệ thống back-end luôn chạy đúng dưới áp lực — từ C#/.NET ở công ty đến nền tảng bán vé flash-sale và ứng dụng tích hợp AI trong các dự án cá nhân.",
     "cta": {
       "work": "Xem dự án của tôi",
       "cv": "Tải CV"
@@ -44,11 +44,11 @@
   "about": {
     "eyebrow": "01 · Giới thiệu",
     "title": "Về tôi",
-    "body": "Tôi là một kỹ sư phần mềm thích kết hợp công nghệ web hiện đại với AI để xây dựng những ứng dụng sẵn sàng sản xuất. Hành trình của tôi bắt đầu tại Trường Đại học Khoa học Tự nhiên, ĐHQG TP.HCM, nơi nền tảng vững chắc về lập trình hướng đối tượng và cấu trúc dữ liệu & giải thuật dần trở thành thói quen xây dựng hệ thống thực tế — từ ứng dụng full-stack với Next.js, TypeScript đến các tính năng AI dùng Gemini và các LLM khác. Tôi thích làm chủ một giải pháp từ đầu đến cuối và nhìn nó thành hình, luôn sẵn sàng đón nhận dự án và đội nhóm mới để học hỏi thêm.",
+    "body": "Tôi hiện là thực tập sinh back-end tại Alephon Việt Nam, làm việc với C#/.NET, đồng thời là sinh viên Trường Đại học Khoa học Tự nhiên, ĐHQG TP.HCM. Khi thiết kế hệ thống, tôi luôn bắt đầu từ câu hỏi “điều gì có thể xảy ra sai?” — người dùng bấm đúp, webhook bị gửi trùng, cache mất dữ liệu — để hệ thống vẫn cho kết quả đúng trong mọi tình huống. Ngoài giờ làm, tôi tự vận hành trọn vẹn TicketRush, một nền tảng bán vé flash-sale chạy trên container, từ kiến trúc, CI đến kiểm thử tải và runbook. Tôi cũng làm việc cùng AI coding agent theo quy trình spec-driven: tôi viết spec và kiểm chứng mọi kết quả bằng test.",
     "missionLabel": "Sứ mệnh",
-    "mission": "Dùng những kỹ năng đang có để xây sản phẩm gọn gàng, có thể mở rộng, và không ngừng học hỏi để giải quyết vấn đề thực tế.",
+    "mission": "Vận dụng những gì mình biết để xây dựng sản phẩm gọn gàng, dễ mở rộng, và không ngừng học hỏi để giải quyết những bài toán thực tế.",
     "visionLabel": "Tầm nhìn",
-    "vision": "Tạo ra những giải pháp tinh tế, kết nối công nghệ với con người."
+    "vision": "Tạo ra những giải pháp chỉn chu, đưa công nghệ đến gần hơn với con người."
   },
   "experience": {
     "eyebrow": "02 · Hành trình",
@@ -56,12 +56,14 @@
     "badge": {
       "work": "Công việc",
       "education": "Học vấn"
-    }
+    },
+    "courseworkTitle": "Môn học gắn với thực tế",
+    "appliedIn": "Đã áp dụng ở"
   },
   "skills": {
     "eyebrow": "03 · Bộ công cụ",
     "title": "Kỹ năng",
-    "intro": "Tôi biến yêu cầu thành mã nguồn gọn gàng, hiệu quả và có thể mở rộng — từ ứng dụng full-stack đến các tính năng tích hợp AI. Đây là những công cụ tôi dùng để xây dựng.",
+    "intro": "Tôi biến yêu cầu thành mã nguồn rõ ràng, hiệu quả và dễ mở rộng — từ hệ thống back-end đến ứng dụng full-stack tích hợp AI. Dưới đây là những công cụ tôi thường dùng.",
     "softSkillsHeading": "Kỹ năng mềm",
     "softSkills": [
       "Giải quyết vấn đề",
@@ -75,66 +77,283 @@
     ],
     "level": {
       "proficient": "Thành thạo",
-      "familiar": "Cơ bản"
+      "familiar": "Đã sử dụng"
     }
   },
   "services": {
-    "eyebrow": "04 · Tôi làm gì",
+    "eyebrow": "04 · Tôi có thể làm gì",
     "title": "Dịch vụ"
   },
   "projects": {
     "eyebrow": "05 · Dự án tiêu biểu",
     "title": "Dự án",
-    "viewProject": "Xem trực tiếp",
+    "viewProject": "Xem website",
     "sourceCode": "Mã nguồn",
-    "featured": "Nổi bật"
+    "featured": "Nổi bật",
+    "viewDetails": "Xem chi tiết"
   },
   "contact": {
     "eyebrow": "06 · Liên hệ",
     "title": "Liên hệ",
-    "headline": "Cùng trò chuyện nhé",
-    "pitch": "Có dự án đang ấp ủ hay chỉ muốn chào hỏi? Tôi luôn vui khi được nghe về ý tưởng và cơ hội mới.",
+    "headline": "Cùng trò chuyện nhé!",
+    "pitch": "Bạn đang ấp ủ một dự án, hay chỉ đơn giản muốn gửi lời chào? Tôi luôn sẵn lòng lắng nghe những ý tưởng và cơ hội mới.",
     "labels": {
       "phone": "Điện thoại",
       "email": "Email",
       "address": "Địa chỉ"
     },
     "form": {
-      "name": { "label": "Họ tên", "placeholder": "Nguyễn Văn A" },
-      "email": { "label": "Email", "placeholder": "email@vidu.com" },
-      "subject": { "label": "Chủ đề (không bắt buộc)", "placeholder": "Cùng xây dựng điều gì đó" },
-      "message": { "label": "Nội dung", "placeholder": "Kể cho tôi nghe về dự án của bạn…" },
+      "name": {
+        "label": "Họ tên",
+        "placeholder": "Nguyễn Văn A"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "email@vidu.com"
+      },
+      "subject": {
+        "label": "Chủ đề (không bắt buộc)",
+        "placeholder": "Hợp tác dự án"
+      },
+      "message": {
+        "label": "Nội dung",
+        "placeholder": "Hãy chia sẻ đôi chút về dự án của bạn…"
+      },
       "submit": "Gửi tin nhắn",
       "submitting": "Đang gửi…"
     },
     "errors": {
-      "name": "Họ tên phải từ 2–100 ký tự.",
+      "name": "Họ tên cần có từ 2 đến 100 ký tự.",
       "email": "Vui lòng nhập email hợp lệ.",
-      "message": "Nội dung phải từ 10–2000 ký tự."
+      "message": "Nội dung cần có từ 10 đến 2000 ký tự."
     },
     "toast": {
-      "success": "Đã gửi tin nhắn — tôi sẽ phản hồi sớm nhất có thể!",
-      "error": "Đã có lỗi xảy ra. Vui lòng thử lại hoặc gửi email trực tiếp cho tôi."
+      "success": "Tin nhắn đã được gửi — tôi sẽ phản hồi bạn sớm nhất có thể!",
+      "error": "Đã xảy ra lỗi. Bạn vui lòng thử lại hoặc gửi email trực tiếp cho tôi nhé."
     }
   },
   "chat": {
     "title": "Trợ lý AI của Jayce",
-    "greeting": "Chào bạn! Mình là trợ lý AI của Jayce. Hỏi mình bất cứ điều gì về kỹ năng, dự án, hoặc cách liên hệ với Jayce nhé.",
+    "greeting": "Chào bạn! Mình là trợ lý AI của Jayce. Bạn cứ hỏi mình về kinh nghiệm, kỹ năng, dự án hoặc cách liên hệ với Jayce nhé.",
     "defaultSuggestions": [
-      "Kỹ năng nổi bật của bạn là gì?",
-      "Cho mình xem các dự án của bạn",
-      "Làm sao để thuê bạn?"
+      "Jayce đang làm việc ở đâu?",
+      "Kể mình nghe về dự án TicketRush",
+      "Làm sao để liên hệ với Jayce?"
     ],
-    "inputPlaceholder": "Hỏi mình bất cứ điều gì...",
+    "inputPlaceholder": "Bạn muốn hỏi gì về Jayce?",
     "clear": "Xoá đoạn chat",
     "retry": "Thử lại",
     "actions": {
       "takeMeThere": "Đưa tôi tới đó"
     },
     "errors": {
-      "upstream": "Trợ lý đang gặp trục trặc, thử lại sau ít phút nhé.",
-      "rateLimited": "Bạn hỏi nhanh quá, đợi {seconds} giây nhé.",
+      "upstream": "Trợ lý đang gặp chút trục trặc, bạn thử lại sau ít phút nhé.",
+      "rateLimited": "Bạn hỏi hơi nhanh rồi, đợi {seconds} giây nhé.",
       "network": "Có vẻ bạn đang mất kết nối mạng."
+    }
+  },
+  "projectPage": {
+    "backToProjects": "Tất cả dự án",
+    "caseStudy": "Chi tiết dự án",
+    "timeline": "Thời gian",
+    "role": "Vai trò",
+    "status": "Trạng thái",
+    "statusLabel": {
+      "live": "Đang hoạt động thực tế",
+      "inProgress": "Đang phát triển",
+      "completed": "Đã hoàn thành"
+    },
+    "liveSite": "Truy cập website",
+    "sourceCode": "Xem mã nguồn",
+    "overview": "Tổng quan",
+    "byTheNumbers": "Những con số",
+    "techStack": "Công nghệ sử dụng",
+    "features": "Những gì tôi đã xây dựng",
+    "gallery": "Hình ảnh dự án",
+    "galleryHint": "Nhấn vào ảnh để phóng to, dùng phím ← → để xem ảnh khác.",
+    "previousImage": "Ảnh trước",
+    "nextImage": "Ảnh tiếp theo",
+    "imageCounter": "{current} / {total}",
+    "previousProject": "Dự án trước",
+    "nextProject": "Dự án tiếp theo",
+    "ctaTitle": "Bạn thấy dự án này thú vị?",
+    "ctaBody": "Tôi đang tìm kiếm cơ hội ở vị trí back-end, full-stack và các dự án thú vị. Cùng trò chuyện nhé!",
+    "ctaButton": "Liên hệ với tôi",
+    "lab": {
+      "eyebrow": "Phân tích chuyên sâu",
+      "defenseTitle": "Ba lớp bảo vệ chống bán vượt ghế",
+      "defenseIntro": "Một chiếc ghế không bao giờ được bán hai lần, nên quy tắc này không được giao phó cho riêng một thành phần nào. Chọn từng lớp để xem nó ngăn chặn điều gì.",
+      "layer": "Lớp {n}",
+      "requestLabel": "Yêu cầu của người mua",
+      "seatLabel": "Một ghế, một vé",
+      "latencyTitle": "Phòng thí nghiệm tải: độ trễ khi chịu áp lực",
+      "latencyIntro": "Đo bằng k6 trên một chiếc laptop — số liệu không làm tròn, ngưỡng nào không đạt được ghi rõ là không đạt. Chọn một percentile; ở p99 sẽ hiện ngân sách độ trễ theo spec.",
+      "percentile": "Percentile",
+      "budget": "Ngân sách p99",
+      "met": "Đạt",
+      "missed": "Không đạt",
+      "approxNote": "≈ lấy từ phần mô tả của báo cáo, vì ô số liệu bị cắt trong ảnh chụp.",
+      "showTable": "Xem dạng bảng",
+      "showChart": "Xem dạng biểu đồ",
+      "series": "Chỉ số",
+      "scenario": "Kịch bản",
+      "scenarios": "Các kịch bản",
+      "scale": "Quy mô",
+      "throughput": "Thông lượng",
+      "errors": "Lỗi (ngoài dự kiến / 429)",
+      "budgetLabel": "Ngân sách",
+      "invariants": "Ràng buộc dữ liệu đã kiểm tra",
+      "immediately": "Ngay sau",
+      "settled": "Khi đã ổn định",
+      "allCorrect": "Đúng hết",
+      "redisMatches": "Redis khớp CSDL",
+      "noLatency": "Kịch bản này không đo độ trễ — kết quả được đánh giá dựa trên các ràng buộc dữ liệu.",
+      "traceTitle": "Một lượt mua, một trace",
+      "traceIntro": "Một trace thật lấy từ Grafana Tempo sau lần chạy: {spans} span trên api và worker, từ lúc giữ ghế đến khi gửi email xác nhận.",
+      "replay": "Phát lại",
+      "offset": "Bắt đầu",
+      "duration": "Thời lượng",
+      "chaosTitle": "Sự cố được chủ động gây ra",
+      "chaosIntro": "Giữa lúc chạy, hệ thống bị cố tình làm hỏng. Sau đó, mọi ràng buộc dữ liệu vẫn đúng.",
+      "soakTitle": "Chạy dài (~30 phút)",
+      "soakIntro": "Độ dốc bộ nhớ trong 20 phút cuối và số khoá giữ chỗ trong Redis: ổn định nghĩa là không tăng dần.",
+      "verdict": "Kết luận",
+      "machineTitle": "Máy đo",
+      "machineNote": "Toàn bộ chạy trên một laptop — Docker Compose và k6 dùng chung CPU. Kịch bản 01 chạy 2.000 người mua ảo thay vì 20.000 như spec; các giới hạn theo từng người dùng vẫn giữ nguyên như production.",
+      "runInfo": "Lần chạy {date} · commit {commit}",
+      "incidentsTitle": "Hỏng gì, và tôi đã sửa thế nào",
+      "whatHappened": "Chuyện gì đã xảy ra",
+      "resolution": "Cách xử lý"
+    },
+    "courseworkTitle": "Môn học áp dụng vào thực tế",
+    "courseworkIntro": "Những môn học ở trường đã được đưa vào dự án này.",
+    "cs": {
+      "deepDive": "Phân tích kỹ thuật chuyên sâu",
+      "step": "Bước",
+      "why": "Lý do",
+      "tradeoff": "Đánh đổi",
+      "unihub": {
+        "targetsTitle": "Hệ thống phải chịu được những gì",
+        "targetsIntro": "Các mục tiêu thiết kế trong bản đề xuất dự án — những ràng buộc mà mọi quyết định bên dưới đều phải đáp ứng. Đây là mục tiêu thiết kế, không phải số liệu đo trên môi trường production.",
+        "raceTitle": "Cuộc đua giành ghế, chạy ngay trên trình duyệt",
+        "raceIntro": "Một trăm sinh viên cùng bấm “Đăng ký” cho một workshop 60 chỗ trong cùng một khoảnh khắc. Hãy chạy thử cả hai cách: DECR nguyên tử trên Redis như SeatManager, và cách ngây thơ đọc rồi mới ghi.",
+        "modulesTitle": "Sáu module, một lần triển khai",
+        "modulesIntro": "Modular Monolith: mỗi module nghiệp vụ sở hữu riêng các tầng domain, application và infrastructure; các module giao tiếp qua interface và domain event — không bao giờ đụng vào bảng dữ liệu của nhau.",
+        "breakerTitle": "Thử nghiệm Circuit Breaker",
+        "breakerIntro": "VNPAY được đặt sau decorator Circuit Breaker. Hãy cho cổng thanh toán sập, tiếp tục thanh toán và xem breaker ngắt mạch — rồi tua nhanh đồng hồ để thấy nó thăm dò và phục hồi. Logic được mô phỏng sát từng dòng với mã nguồn.",
+        "rateTitle": "Giới hạn tần suất cho từng endpoint",
+        "rateIntro": "Không có thuật toán nào hợp với mọi endpoint. Mỗi endpoint dùng thuật toán phù hợp với cách nó thường bị lạm dụng.",
+        "rateEndpoint": "Endpoint",
+        "rateAlgorithm": "Thuật toán",
+        "rateLimit": "Giới hạn",
+        "rateKey": "Tính theo",
+        "rateNote": "Khi vượt giới hạn, API trả về 429 kèm header Retry-After. Token Bucket cho phép sinh viên thật thử lại vài lần liên tiếp; Sliding Window ngăn script dò mật khẩu canh đúng thời điểm cửa sổ được làm mới.",
+        "checkinTitle": "Check-in offline-first",
+        "checkinIntro": "Wi-Fi hội trường là thứ đầu tiên “chết” khi 500 người cùng bước vào. Hãy chuyển qua lại giữa luồng có mạng và mất mạng.",
+        "online": "Có mạng",
+        "offline": "Mất mạng",
+        "adrTitle": "Các quyết định kiến trúc",
+        "adrIntro": "Mọi quyết định quan trọng đều được ghi lại thành ADR — chọn gì, vì sao, và phải đánh đổi những gì.",
+        "testsTitle": "{total} test tự động",
+        "testsIntro": "Các bộ test Vitest, tập trung vào những phần dễ hỏng nhất khi chạy thật: check-in, lưu trữ offline, chữ ký số và bộ đếm ghế.",
+        "loadTestNote": "Thêm vào đó là scripts/load-test.ts: bắn 100 lượt đăng ký đồng thời vào một workshop 60 chỗ (chạy in-memory) và khẳng định có đúng 60 lượt được xác nhận."
+      },
+      "ai": {
+        "flowTitle": "Từ một câu nói đến buổi phỏng vấn được chấm điểm",
+        "flowIntro": "Hai trợ lý giọng nói và một LLM, nối với nhau bằng một lần gọi tool. Hãy đi qua từng bước từ câu “Xin chào” đến trang phản hồi.",
+        "scoringTitle": "Điểm số đáng tin cậy",
+        "scoringIntro": "Con số do LLM trả về chỉ là đầu vào, không phải sự thật. Hãy kéo điểm thô vượt khỏi khoảng 0–100, nhập bất kỳ điểm tổng nào model “tuyên bố”, hoặc giả lập lỗi hết quota — kết quả được lưu luôn tuân theo quy tắc của server, không phải của model.",
+        "safeguardsTitle": "Các lớp bảo vệ",
+        "safeguardsIntro": "Những đoạn code không hào nhoáng nhưng giữ cho sản phẩm AI trung thực khi AI hoạt động sai hoặc hết hạn mức."
+      },
+      "dnn": {
+        "writeTitle": "Luồng ghi dữ liệu đủ vững",
+        "writeIntro": "Một website công khai có form liên hệ và trang quản trị sẽ bị dò quét ngay từ ngày đầu. Mọi thao tác ghi đều đi qua cùng các lớp kiểm soát, theo đúng thứ tự này.",
+        "sessionTitle": "Vì sao session token được lưu dưới dạng hash",
+        "sessionIntro": "Nếu cơ sở dữ liệu bị lộ, kẻ tấn công không được có trong tay thứ gì dùng để đăng nhập. Hãy thử: làm lộ cơ sở dữ liệu, rồi dùng giá trị đánh cắp được làm cookie.",
+        "privateNote": "Mã nguồn DaNang Nest là dự án riêng của khách hàng nên không công khai; phần phân tích này trình bày cách tiếp cận thay vì mã nguồn."
+      },
+      "race": {
+        "modeLabel": "Chiến lược giữ chỗ",
+        "mode": {
+          "atomic": "DECR nguyên tử",
+          "naive": "Đọc → ghi ngây thơ"
+        },
+        "modeHint": {
+          "atomic": "Mỗi request giảm bộ đếm trong một bước nguyên tử duy nhất; nếu bộ đếm âm, request hoàn lại bằng INCR và bị từ chối.",
+          "naive": "Mỗi request đọc số ghế, chờ một lượt round trip rồi ghi lại số ghế − 1. Các request đọc cùng lúc sẽ ghi đè lên nhau."
+        },
+        "run": "Bắn {n} request",
+        "runAgain": "Chạy lại",
+        "gridLabel": "{n} request đăng ký tranh {capacity} chỗ",
+        "legend": {
+          "confirmed": "Có chỗ",
+          "rejected": "Bị từ chối",
+          "oversold": "Bán vượt",
+          "inFlight": "Đang xử lý"
+        },
+        "stat": {
+          "confirmed": "Xác nhận (trên {capacity})",
+          "rejected": "Bị từ chối",
+          "oversold": "Bán vượt"
+        },
+        "verdictOk": "Đúng {capacity} lượt được xác nhận — không bán vượt một ghế nào.",
+        "verdictBad": "{oversold} ghế đã bán nhưng không hề tồn tại.",
+        "note": "Mô phỏng ngay trên trình duyệt với thời điểm đến ngẫu nhiên — minh hoạ cho hiện tượng race condition, không phải số liệu đo thực tế. Chế độ nguyên tử mô phỏng đúng bài load test trong repository."
+      },
+      "breaker": {
+        "stateLabel": "Trạng thái breaker",
+        "state": {
+          "CLOSED": "cho qua",
+          "OPEN": "từ chối ngay",
+          "HALF_OPEN": "thăm dò 1 lần"
+        },
+        "failures": "Số lỗi trong {window} giây",
+        "cooldown": "Thời gian mở ({seconds} giây)",
+        "gateway": "Cổng thanh toán",
+        "gatewayUp": "VNPAY hoạt động",
+        "gatewayDown": "VNPAY sập",
+        "pay": "Thanh toán workshop",
+        "wait": "Chờ {seconds} giây",
+        "reset": "Đặt lại",
+        "clock": "Đồng hồ mô phỏng: t = {seconds} giây · mỗi lần thanh toán mất 2 giây",
+        "logTitle": "Nhật ký sự kiện",
+        "logEmpty": "Chưa có lượt gọi nào. Hãy cho cổng thanh toán sập rồi bấm Thanh toán vài lần.",
+        "outcome": {
+          "ok": "Đã tạo URL thanh toán",
+          "failed": "Cổng thanh toán lỗi",
+          "rejected": "503 — từ chối ngay lập tức"
+        },
+        "note": "Khi breaker mở, thanh toán thất bại trong vài mili giây thay vì treo chờ một cổng đã chết — còn workshop miễn phí, duyệt danh sách và check-in vẫn hoạt động bình thường. Trạng thái được lưu trong Redis nên mọi instance serverless đều thống nhất."
+      },
+      "scoring": {
+        "rawTitle": "Đầu ra thô của model",
+        "quotaToggle": "Giả lập lỗi hết quota 429",
+        "clampedValue": "{raw}, được giới hạn về {valid}",
+        "modelTotal": "totalScore của model",
+        "ignored": "bị bỏ qua",
+        "savedTotal": "Điểm tổng được lưu",
+        "formula": "round(mean(clamp(score, 0, 100)))",
+        "fallbackFormula": "phản hồi dự phòng · tổng 0",
+        "fallbackTitle": "Đã lưu phản hồi dự phòng",
+        "fallbackBody": "“Nhận xét chi tiết tạm thời chưa có vì nhà cung cấp AI đã hết hạn mức. Vui lòng thử lại sau.” Buổi phỏng vấn vẫn được ghi nhận và trang vẫn hiển thị bình thường.",
+        "explain": "Điểm ngoài khoảng cho phép bị giới hạn lại, giá trị không phải số tính là 0, và điểm tổng được tính lại trên server — nên con số “96” do model bịa ra không thể lọt vào báo cáo của ứng viên."
+      },
+      "session": {
+        "cookie": "Cookie trên trình duyệt (token)",
+        "database": "Bản ghi trong CSDL (SHA-256 của token)",
+        "leakedBadge": "bị lộ",
+        "newSession": "Session mới",
+        "presentCookie": "Đăng nhập bằng cookie của tôi",
+        "leak": "Làm lộ cơ sở dữ liệu",
+        "unleak": "Huỷ lộ",
+        "presentStolen": "Kẻ tấn công: dùng giá trị đánh cắp",
+        "userOk": "Chấp nhận — hash của cookie khớp với hash đã lưu.",
+        "userFail": "Từ chối — hai giá trị hash không khớp.",
+        "attackerOk": "Chấp nhận — điều này không bao giờ được xảy ra.",
+        "attackerFail": "Từ chối — server luôn băm giá trị nhận được, và hash của một hash không khớp với gì cả. Bảng dữ liệu bị lộ hoàn toàn vô dụng để đăng nhập.",
+        "note": "Token ngẫu nhiên thật và SHA-256 của nó, được tính ngay trên trình duyệt — minh hoạ cho kỹ thuật này. Mỗi lần truy cập sẽ sinh token mới và token không bao giờ rời khỏi trang này."
+      }
     }
   }
 }

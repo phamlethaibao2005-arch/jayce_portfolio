@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { SECTION_IDS } from "@/lib/constants";
 import { useActiveSection } from "@/hooks/use-active-section";
+import { useSectionHref } from "@/hooks/use-section-href";
 import { ThemeToggle } from "./theme-toggle";
 import { LocaleSwitcher } from "./locale-switcher";
 import { SocialLinks } from "./social-links";
@@ -22,6 +23,7 @@ import { SocialLinks } from "./social-links";
 export function MobileNav() {
   const t = useTranslations("nav");
   const activeId = useActiveSection(SECTION_IDS);
+  const sectionHref = useSectionHref();
   const [open, setOpen] = useState(false);
 
   return (
@@ -49,7 +51,7 @@ export function MobileNav() {
           {SECTION_IDS.map((id, index) => (
             <motion.a
               key={id}
-              href={`#${id}`}
+              href={sectionHref(id)}
               onClick={() => setOpen(false)}
               initial={{ opacity: 0, x: 16 }}
               animate={{ opacity: 1, x: 0 }}

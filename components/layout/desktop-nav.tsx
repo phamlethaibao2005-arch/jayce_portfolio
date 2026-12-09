@@ -5,10 +5,12 @@ import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { SECTION_IDS } from "@/lib/constants";
 import { useActiveSection } from "@/hooks/use-active-section";
+import { useSectionHref } from "@/hooks/use-section-href";
 
 export function DesktopNav() {
   const t = useTranslations("nav");
   const activeId = useActiveSection(SECTION_IDS);
+  const sectionHref = useSectionHref();
 
   return (
     <nav
@@ -20,7 +22,7 @@ export function DesktopNav() {
         return (
           <a
             key={id}
-            href={`#${id}`}
+            href={sectionHref(id)}
             className={cn(
               "relative text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
               isActive && "text-primary"

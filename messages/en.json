@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Jayce (Phạm Lê Thái Bảo) — Portfolio",
-    "description": "Personal portfolio of Jayce (Pham Le Thai Bao), a software & AI engineer."
+    "description": "Personal portfolio of Jayce (Pham Le Thai Bao), a back-end-focused software engineer."
   },
   "notFound": {
     "title": "Looks like this page took a wrong turn.",
@@ -28,13 +28,13 @@
     "switchTo": "Switch to {locale, select, en {English} vi {Vietnamese} other {}}"
   },
   "footer": {
-    "tagline": "Software & AI Engineer crafting clean, thoughtful digital experiences.",
+    "tagline": "Back-end-focused software engineer building systems that stay correct when things go wrong.",
     "backToTop": "Back to top",
     "copyright": "© {year} Jayce (Phạm Lê Thái Bảo)"
   },
   "hero": {
     "greeting": "Hello, I'm",
-    "subtitle": "I design and build production-ready software — from full-stack web apps to AI-powered features — turning complex problems into working systems.",
+    "subtitle": "I design and build back-end systems that stay correct under pressure — from C#/.NET at work to flash-sale ticketing and AI-powered apps on my own time.",
     "cta": {
       "work": "View my work",
       "cv": "Download CV"
@@ -44,7 +44,7 @@
   "about": {
     "eyebrow": "01 · About",
     "title": "About Me",
-    "body": "I'm a software engineer who enjoys combining modern web technologies with AI to build production-ready applications. My journey started at the University of Science, VNU-HCM, where a strong foundation in object-oriented programming and data structures and algorithms grew into a habit of shipping real systems — from full-stack apps in Next.js and TypeScript to AI-powered features built with Gemini and other LLMs. I like owning a solution end to end and watching it come to life, and I'm always open to new projects and teams to learn from.",
+    "body": "I'm a back-end engineer intern at Alephon Viet Nam, where I write C#/.NET, and a student at the University of Science, VNU-HCM. I design for failure first: I start from what can go wrong — a double click, a duplicate webhook, a cache that loses data — and build systems that stay correct anyway. Outside work I run TicketRush, a containerized flash-sale platform, end to end, from architecture and CI to load tests and runbooks. I also use AI coding agents in a spec-driven workflow: I own the specs and verify the output with tests.",
     "missionLabel": "Mission",
     "mission": "Use the skills I have to build clean, scalable products, and keep learning to solve real problems.",
     "visionLabel": "Vision",
@@ -56,12 +56,14 @@
     "badge": {
       "work": "Work",
       "education": "Education"
-    }
+    },
+    "courseworkTitle": "Coursework in practice",
+    "appliedIn": "Applied in"
   },
   "skills": {
     "eyebrow": "03 · Toolbox",
     "title": "Skills",
-    "intro": "I turn requirements into clean, efficient, and scalable code — from full-stack apps to AI-powered features. Here's what I build with.",
+    "intro": "I turn requirements into clean, efficient, and scalable code — from back-end systems to full-stack, AI-powered apps. Here's what I build with.",
     "softSkillsHeading": "Soft skills",
     "softSkills": [
       "Problem Solving",
@@ -87,7 +89,8 @@
     "title": "Projects",
     "viewProject": "Live Demo",
     "sourceCode": "Source",
-    "featured": "Featured"
+    "featured": "Featured",
+    "viewDetails": "View details"
   },
   "contact": {
     "eyebrow": "06 · Get in touch",
@@ -100,10 +103,22 @@
       "address": "Address"
     },
     "form": {
-      "name": { "label": "Your name", "placeholder": "Jane Doe" },
-      "email": { "label": "Your email", "placeholder": "jane@example.com" },
-      "subject": { "label": "Subject (optional)", "placeholder": "Let's build something" },
-      "message": { "label": "Message", "placeholder": "Tell me about your project…" },
+      "name": {
+        "label": "Your name",
+        "placeholder": "Jane Doe"
+      },
+      "email": {
+        "label": "Your email",
+        "placeholder": "jane@example.com"
+      },
+      "subject": {
+        "label": "Subject (optional)",
+        "placeholder": "Let's build something"
+      },
+      "message": {
+        "label": "Message",
+        "placeholder": "Tell me about your project…"
+      },
       "submit": "Send message",
       "submitting": "Sending…"
     },
@@ -119,11 +134,11 @@
   },
   "chat": {
     "title": "Jayce's AI Assistant",
-    "greeting": "Hi! I'm Jayce's AI assistant. Ask me anything about his skills, projects, or how to get in touch.",
+    "greeting": "Hi! I'm Jayce's AI assistant. Ask me anything about his experience, skills, projects, or how to get in touch.",
     "defaultSuggestions": [
-      "What are your top skills?",
-      "Show me your projects",
-      "How can I hire you?"
+      "Where is Jayce working now?",
+      "Tell me about TicketRush",
+      "How can I contact Jayce?"
     ],
     "inputPlaceholder": "Ask me anything...",
     "clear": "Clear chat",
@@ -135,6 +150,210 @@
       "upstream": "The assistant is having trouble right now — please try again in a bit.",
       "rateLimited": "You're asking a bit fast — please wait {seconds}s.",
       "network": "Looks like you're offline."
+    }
+  },
+  "projectPage": {
+    "backToProjects": "All projects",
+    "caseStudy": "Case study",
+    "timeline": "Timeline",
+    "role": "Role",
+    "status": "Status",
+    "statusLabel": {
+      "live": "Live in production",
+      "inProgress": "In active development",
+      "completed": "Completed"
+    },
+    "liveSite": "Visit live site",
+    "sourceCode": "View source",
+    "overview": "Overview",
+    "byTheNumbers": "By the numbers",
+    "techStack": "Tech stack",
+    "features": "What I built",
+    "gallery": "Gallery",
+    "galleryHint": "Click any screenshot to enlarge it. Use ← → to browse.",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "imageCounter": "{current} / {total}",
+    "previousProject": "Previous project",
+    "nextProject": "Next project",
+    "ctaTitle": "Like what you see?",
+    "ctaBody": "I'm open to back-end and full-stack roles and interesting projects. Let's talk.",
+    "ctaButton": "Get in touch",
+    "lab": {
+      "eyebrow": "Deep dive",
+      "defenseTitle": "Three layers against overselling",
+      "defenseIntro": "A seat must never be sold twice, so the rule isn't trusted to any single component. Select a layer to see what it guards against.",
+      "layer": "Layer {n}",
+      "requestLabel": "Buyer request",
+      "seatLabel": "One seat, one ticket",
+      "latencyTitle": "Load lab: latency under pressure",
+      "latencyIntro": "Measured with k6 on a single laptop — numbers aren't rounded, and missed budgets are shown as missed. Pick a percentile; at p99 the spec's budgets appear.",
+      "percentile": "Percentile",
+      "budget": "p99 budget",
+      "met": "Met",
+      "missed": "Missed",
+      "approxNote": "≈ taken from the report's text; the table cell is cut off in the screenshot.",
+      "showTable": "Show as table",
+      "showChart": "Show as chart",
+      "series": "Series",
+      "scenario": "Scenario",
+      "scenarios": "Scenarios",
+      "scale": "Scale",
+      "throughput": "Throughput",
+      "errors": "Errors (unexpected / 429)",
+      "budgetLabel": "Budget",
+      "invariants": "Invariants checked",
+      "immediately": "Right after",
+      "settled": "Once settled",
+      "allCorrect": "All correct",
+      "redisMatches": "Redis matches DB",
+      "noLatency": "This scenario reports no latency series — it is judged on its invariants.",
+      "traceTitle": "One purchase, one trace",
+      "traceIntro": "A real trace pulled from Grafana Tempo after the run: {spans} spans across api and worker, from seat hold to the confirmation email.",
+      "replay": "Replay",
+      "offset": "Start",
+      "duration": "Duration",
+      "chaosTitle": "Faults injected on purpose",
+      "chaosIntro": "Mid-run, the system was broken deliberately. Every invariant still held afterwards.",
+      "soakTitle": "Soak test (~30 min)",
+      "soakIntro": "Memory slope over the last 20 minutes and Redis hold keys: stable means not growing.",
+      "verdict": "Verdict",
+      "machineTitle": "Test machine",
+      "machineNote": "One laptop runs everything — the Docker Compose stack and k6 share the CPU. Scenario 01 ran 2,000 virtual buyers instead of the spec's 20,000; per-user limits stayed as in production.",
+      "runInfo": "Run {date} · commit {commit}",
+      "incidentsTitle": "What broke, and how I fixed it",
+      "whatHappened": "What happened",
+      "resolution": "Resolution"
+    },
+    "courseworkTitle": "Coursework in practice",
+    "courseworkIntro": "The university courses this project put to work.",
+    "cs": {
+      "deepDive": "Engineering deep dive",
+      "step": "Step",
+      "why": "Why",
+      "tradeoff": "Trade-off",
+      "unihub": {
+        "targetsTitle": "What it had to survive",
+        "targetsIntro": "The design targets from the project proposal — the constraints every decision below answers to. They're targets, not production measurements.",
+        "raceTitle": "The seat race, in your browser",
+        "raceIntro": "A hundred students hit “Register” for a 60-seat workshop at the same moment. Run it both ways: with an atomic Redis DECR, as SeatManager does, and with a naive read-then-write.",
+        "modulesTitle": "Six modules, one deployable",
+        "modulesIntro": "A Modular Monolith: each business module owns its domain, application, and infrastructure layers, and modules talk through interfaces and domain events — never each other's tables.",
+        "breakerTitle": "Circuit breaker playground",
+        "breakerIntro": "VNPAY sits behind a Circuit Breaker decorator. Take the gateway down, keep paying, and watch the breaker trip — then fast-forward the clock to see it probe and recover. The logic mirrors the repository line by line.",
+        "rateTitle": "Rate limiting, per endpoint",
+        "rateIntro": "One algorithm doesn't fit every endpoint. Each one gets the algorithm that matches how it's abused.",
+        "rateEndpoint": "Endpoint",
+        "rateAlgorithm": "Algorithm",
+        "rateLimit": "Limit",
+        "rateKey": "Keyed by",
+        "rateNote": "Over the limit, the API answers 429 with a Retry-After header. Token Bucket lets a real student retry a few times quickly; Sliding Window stops a password-guessing script from timing the window edge.",
+        "checkinTitle": "Offline-first check-in",
+        "checkinIntro": "Venue Wi-Fi is the first thing to fail when 500 people walk in. Switch between the online and offline paths.",
+        "online": "Online",
+        "offline": "Offline",
+        "adrTitle": "Architecture decisions",
+        "adrIntro": "Every significant decision was written down as an ADR — the call, why, and what it costs.",
+        "testsTitle": "{total} automated tests",
+        "testsIntro": "Vitest suites, weighted toward the parts that break in production: check-in, offline storage, signatures, and the seat counter.",
+        "loadTestNote": "Plus scripts/load-test.ts: it fires 100 concurrent registrations at a 60-seat workshop (in memory) and asserts exactly 60 are confirmed."
+      },
+      "ai": {
+        "flowTitle": "From one sentence to a scored interview",
+        "flowIntro": "Two voice assistants and one LLM, chained by a tool call. Step through what happens between “Hi” and the feedback page.",
+        "scoringTitle": "Scoring you can trust",
+        "scoringIntro": "An LLM's numbers are input, not truth. Drag the raw scores past the 0–100 range, type any total the model “claims”, or simulate a quota error — the saved result follows the server's rules, not the model's.",
+        "safeguardsTitle": "Safeguards",
+        "safeguardsIntro": "The unglamorous code that keeps an AI product honest when the AI misbehaves or runs out."
+      },
+      "dnn": {
+        "writeTitle": "A write path that holds up",
+        "writeIntro": "A public site with a contact form and an admin panel gets probed from day one. Every write passes the same gates, in this order.",
+        "sessionTitle": "Why session tokens are stored hashed",
+        "sessionIntro": "If the database ever leaks, the attacker should get nothing they can log in with. Try it: leak the database, then present the stolen value as a cookie.",
+        "privateNote": "The DaNang Nest repository is private client work, so this case study covers the approach rather than the source."
+      },
+      "race": {
+        "modeLabel": "Reservation strategy",
+        "mode": {
+          "atomic": "Atomic DECR",
+          "naive": "Naive read → write"
+        },
+        "modeHint": {
+          "atomic": "Each request decrements the counter in one atomic step; if it drops below zero, the request rolls back with INCR and is turned away.",
+          "naive": "Each request reads the count, waits a round trip, then writes count − 1. Requests that read at the same time overwrite each other."
+        },
+        "run": "Fire {n} requests",
+        "runAgain": "Run again",
+        "gridLabel": "{n} registration requests competing for {capacity} seats",
+        "legend": {
+          "confirmed": "Got a seat",
+          "rejected": "Turned away",
+          "oversold": "Oversold",
+          "inFlight": "In flight"
+        },
+        "stat": {
+          "confirmed": "Confirmed (of {capacity})",
+          "rejected": "Turned away",
+          "oversold": "Oversold"
+        },
+        "verdictOk": "Exactly {capacity} confirmed — not one seat oversold.",
+        "verdictBad": "{oversold} seats sold that don't exist.",
+        "note": "Simulated in your browser with random arrival times — an illustration of the race, not a measurement. The atomic mode mirrors the repository's load test."
+      },
+      "breaker": {
+        "stateLabel": "Breaker state",
+        "state": {
+          "CLOSED": "calls pass",
+          "OPEN": "fail fast",
+          "HALF_OPEN": "one probe"
+        },
+        "failures": "Failures in {window} s",
+        "cooldown": "Open timeout ({seconds} s)",
+        "gateway": "Payment gateway",
+        "gatewayUp": "VNPAY up",
+        "gatewayDown": "VNPAY down",
+        "pay": "Pay for a workshop",
+        "wait": "Wait {seconds} s",
+        "reset": "Reset",
+        "clock": "Simulated clock: t = {seconds} s · each payment takes 2 s",
+        "logTitle": "Event log",
+        "logEmpty": "No calls yet. Take the gateway down and press Pay a few times.",
+        "outcome": {
+          "ok": "Payment URL created",
+          "failed": "Gateway error",
+          "rejected": "503 — rejected instantly"
+        },
+        "note": "While the breaker is open, payments fail in milliseconds instead of hanging on a dead gateway — and free workshops, browsing, and check-in keep working. Its state lives in Redis, so every serverless instance agrees."
+      },
+      "scoring": {
+        "rawTitle": "Raw model output",
+        "quotaToggle": "Simulate a 429 quota error",
+        "clampedValue": "{raw}, clamped to {valid}",
+        "modelTotal": "Model's totalScore",
+        "ignored": "ignored",
+        "savedTotal": "Saved total",
+        "formula": "round(mean(clamp(score, 0, 100)))",
+        "fallbackFormula": "fallback feedback · total 0",
+        "fallbackTitle": "Fallback feedback saved",
+        "fallbackBody": "“Detailed feedback is temporarily unavailable because the AI provider quota has been exceeded. Please try again later.” The interview is still recorded, and the page renders normally.",
+        "explain": "Out-of-range scores are clamped, non-numbers count as zero, and the total is recomputed on the server — so a hallucinated “96” can't reach the candidate's report."
+      },
+      "session": {
+        "cookie": "Browser cookie (the token)",
+        "database": "Database row (its SHA-256)",
+        "leakedBadge": "leaked",
+        "newSession": "New session",
+        "presentCookie": "Log in with my cookie",
+        "leak": "Leak the database",
+        "unleak": "Un-leak",
+        "presentStolen": "Attacker: use the stolen value",
+        "userOk": "Accepted — the hash of your cookie matches the stored hash.",
+        "userFail": "Rejected — the hashes don't match.",
+        "attackerOk": "Accepted — this should never happen.",
+        "attackerFail": "Rejected — the server hashes whatever it's given, and the hash of a hash matches nothing. The leaked table is useless for logging in.",
+        "note": "A real random token and its SHA-256, computed in your browser — an illustration of the technique. A fresh token is generated on every visit and never leaves this page."
+      }
     }
   }
 }

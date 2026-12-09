@@ -162,7 +162,13 @@ export function ChatWidget() {
   }
 
   function handleSectionLink(sectionId: string) {
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+    const target = document.getElementById(sectionId);
+    if (!target) {
+      // Not on the home page (e.g. a project page): go back to it.
+      window.location.assign(`/${locale}#${sectionId}`);
+      return;
+    }
+    target.scrollIntoView({ behavior: "smooth" });
     if (window.innerWidth < 640) setOpen(false);
   }
 
