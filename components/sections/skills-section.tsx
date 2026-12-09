@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { SectionShell } from "./section-shell";
 import { Reveal } from "@/components/effects/reveal";
 import { LogoMarquee } from "@/components/effects/logo-marquee";
+import { BorderBeam } from "@/components/effects/border-beam";
 import {
   Card,
   CardHeader,
@@ -35,7 +36,8 @@ export async function SkillsSection({ locale }: { locale: Locale }) {
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SKILL_CATEGORIES.map((category, index) => (
           <Reveal key={category.id} delay={index * 0.05}>
-            <Card className="h-full">
+            <Card className="group relative h-full transition-shadow duration-200 hover:shadow-lg hover:shadow-primary/10">
+              <BorderBeam />
               <CardHeader>
                 <CardTitle>{category.title[locale]}</CardTitle>
               </CardHeader>

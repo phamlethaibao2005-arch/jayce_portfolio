@@ -105,7 +105,7 @@ export function CircuitBreakerPlayground() {
                 aria-current={active ? "step" : undefined}
                 className={cn(
                   "relative rounded-xl border px-2 py-3 text-center transition-all duration-300",
-                  active ? cn(STATE_STYLE[state], "shadow-[0_10px_30px_-16px_var(--glow)]") : "border-border text-muted-foreground"
+                  active ? STATE_STYLE[state] : "border-border text-muted-foreground"
                 )}
               >
                 {active && (

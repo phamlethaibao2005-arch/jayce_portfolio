@@ -5,8 +5,8 @@ export const profile = {
   alias: "Jayce",
   displayName: "Jayce (Phạm Lê Thái Bảo)",
   roles: {
-    en: ["Back-End Engineer", "Software Engineer", "AI Engineer"],
-    vi: ["Kỹ sư Back-End", "Kỹ sư Phần mềm", "Kỹ sư AI"],
+    en: ["Software Engineer", "AI Engineer"],
+    vi: ["Kỹ sư Phần mềm", "Kỹ sư AI"],
   },
   summary: {
     en: "Back-end engineer intern who designs for failure first: he starts from what can go wrong (a double click, a duplicate webhook, a cache that loses data) and builds systems that stay correct anyway. Currently a Software Engineer Intern (Back-End) at Alephon Viet Nam since Oct 2026, writing C#/.NET; outside work he runs TicketRush, a containerized flash-sale platform, end to end — from architecture and CI to load tests and runbooks. Uses AI coding agents in a spec-driven workflow where he owns the specs and verifies the output with tests. Spoken languages: Vietnamese (native), English (B2, upper-intermediate).",

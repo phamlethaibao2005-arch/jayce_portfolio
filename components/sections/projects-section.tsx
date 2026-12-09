@@ -15,11 +15,7 @@ export async function ProjectsSection({ locale }: { locale: Locale }) {
           card behavior, unrelated to spec 06. */}
       <div className="grid gap-6 md:grid-cols-2">
         {PROJECTS.map((project, index) => (
-          <Reveal
-            key={project.id}
-            delay={index * 0.06}
-            className={project.featured ? "md:col-span-2" : undefined}
-          >
+          <Reveal key={project.id} delay={index * 0.06} className="h-full">
             <ProjectCard project={project} locale={locale} />
           </Reveal>
         ))}

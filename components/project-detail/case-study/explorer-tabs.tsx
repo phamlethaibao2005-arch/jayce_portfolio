@@ -34,7 +34,7 @@ export function ExplorerTabs({ items, locale, label }: { items: ExplorerItem[]; 
               className={cn(
                 "relative flex shrink-0 items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-all duration-300",
                 selected
-                  ? "border-primary/60 bg-accent/70 shadow-[0_10px_30px_-14px_var(--glow)]"
+                  ? "border-primary/60 bg-accent/70"
                   : "border-border bg-card hover:border-primary/30"
               )}
             >
@@ -67,7 +67,7 @@ export function ExplorerTabs({ items, locale, label }: { items: ExplorerItem[]; 
             transition={{ duration: 0.22 }}
           >
             <div className="flex items-center gap-3">
-              <span className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-(--gradient-from) to-(--gradient-to) text-primary-foreground shadow-[0_10px_30px_-12px_var(--glow)]">
+              <span className="flex size-11 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
                 <CaseIcon name={item.icon} className="size-5" aria-hidden />
               </span>
               <div className="min-w-0">

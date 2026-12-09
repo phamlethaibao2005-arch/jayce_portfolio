@@ -4,6 +4,7 @@ import { chatRequestSchema, botReplySchema, type BotReply } from "@/lib/chat/sch
 import { CHAT_MODEL, GEMINI_RESPONSE_SCHEMA } from "@/lib/chat/config";
 import { buildSystemPrompt } from "@/lib/chat/system-prompt";
 import { checkRateLimit } from "@/lib/chat/rate-limit";
+import { VALID_PROJECT_IDS } from "@/lib/chat/knowledge";
 
 export const runtime = "nodejs";
 
@@ -27,10 +28,13 @@ function normalizeAction(action: unknown): BotReply["action"] {
       return typeof a.url === "string" && typeof a.label === "string"
         ? { type: "open_link", url: a.url, label: a.label }
         : { type: "none" };
-    case "show_projects":
-      return Array.isArray(a.projectIds) && a.projectIds.length > 0
-        ? { type: "show_projects", projectIds: a.projectIds as string[] }
-        : { type: "none" };
+    case "show_projects": {
+      // Keep only real ids (deduplicated) so one hallucinated id can't sink the reply.
+      const ids = Array.isArray(a.projectIds)
+        ? [...new Set(a.projectIds.filter((id): id is string => VALID_PROJECT_IDS.includes(id as string)))]
+        : [];
+      return ids.length > 0 ? { type: "show_projects", projectIds: ids.slice(0, 6) } : { type: "none" };
+    }
     case "show_contact":
       return { type: "show_contact" };
     default:
@@ -53,7 +57,7 @@ async function callGemini(
         systemInstruction,
         responseMimeType: "application/json",
         responseSchema: GEMINI_RESPONSE_SCHEMA,
-        temperature: 0.7,
+        temperature: 0.4,
         maxOutputTokens: 1024,
         thinkingConfig: { thinkingBudget: 0 },
       },

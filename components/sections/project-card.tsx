@@ -8,7 +8,6 @@ import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { TiltCard } from "@/components/effects/tilt-card";
-import { BorderBeam } from "@/components/effects/border-beam";
 import { SKILLS_BY_ID } from "@/data/skills";
 import type { Locale, Project } from "@/data/types";
 
@@ -24,7 +23,7 @@ export async function ProjectCard({
   const t = await getTranslations("projects");
   const visibleTech = project.tech.slice(0, MAX_TECH_BADGES);
   const extraTech = project.tech.length - visibleTech.length;
-  // Falls back to the gradient placeholder for any project added before its
+  // Falls back to a plain placeholder for any project added before its
   // screenshot lands in public/images/projects/.
   const hasScreenshot = existsSync(join(process.cwd(), "public", project.image));
   const hasVideo = Boolean(
@@ -34,7 +33,6 @@ export async function ProjectCard({
   return (
     <TiltCard className="h-full">
       <Card className="group relative h-full overflow-hidden pt-0">
-        <BorderBeam />
         {/* Stretched-link overlay: makes the whole card open the project's
             detail page, while staying under the (position:relative) live and
             repo links below so those keep their own click targets. */}
@@ -43,7 +41,7 @@ export async function ProjectCard({
           aria-label={`${project.title} — ${t("viewDetails")}`}
           className="absolute inset-0 z-[1]"
         />
-        <div className="pointer-events-none relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-(--gradient-from)/20 to-(--gradient-to)/20">
+        <div className="pointer-events-none relative aspect-[16/10] overflow-hidden bg-muted">
           {hasVideo ? (
             <video
               autoPlay
@@ -74,7 +72,9 @@ export async function ProjectCard({
             <ArrowUpRight className="size-3.5" />
           </div>
           {project.featured && (
-            <Badge className="absolute right-3 top-3">{t("featured")}</Badge>
+            <span className="absolute left-3 top-3 rounded-md bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground shadow-sm">
+              {t("featured")}
+            </span>
           )}
         </div>
         <CardContent className="flex flex-col gap-3">

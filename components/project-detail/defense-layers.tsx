@@ -54,7 +54,7 @@ export function DefenseLayers({ locale }: { locale: Locale }) {
                 className={cn(
                   "relative flex items-center gap-3 overflow-hidden rounded-xl border px-4 py-3 text-left transition-all duration-300",
                   selected
-                    ? "border-primary/60 bg-accent/70 shadow-[0_10px_30px_-14px_var(--glow)]"
+                    ? "border-primary/60 bg-accent/70"
                     : "border-border bg-card hover:border-primary/30"
                 )}
                 // Each deeper layer is slightly narrower: a funnel down to one seat.
@@ -89,7 +89,7 @@ export function DefenseLayers({ locale }: { locale: Locale }) {
           })}
         </div>
         <ArrowDown className="size-4 text-muted-foreground" aria-hidden />
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-(--gradient-from) to-(--gradient-to) px-3 py-1 text-xs font-medium text-primary-foreground">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">
           <Armchair className="size-3.5" aria-hidden />
           {t("seatLabel")}
         </span>
@@ -104,7 +104,7 @@ export function DefenseLayers({ locale }: { locale: Locale }) {
             exit={{ opacity: 0, x: -12 }}
             transition={{ duration: 0.25 }}
           >
-            <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-(--gradient-from) to-(--gradient-to) text-primary-foreground shadow-[0_10px_30px_-12px_var(--glow)]">
+            <span className="flex size-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
               <ActiveIcon className="size-6" aria-hidden />
             </span>
             <p className="mt-4 font-mono text-xs text-primary">

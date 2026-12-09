@@ -100,13 +100,12 @@ export function ScoringPlayground({ locale }: { locale: Locale }) {
 
       <div className="flex flex-col gap-4">
         <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 text-center">
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-br from-(--gradient-from)/10 to-(--gradient-to)/10" />
           <div className="relative">
             <p className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-muted-foreground">
               <Calculator className="size-3.5" aria-hidden />
               {t("savedTotal")}
             </p>
-            <p aria-live="polite" className="mt-2 bg-gradient-to-r from-(--gradient-from) to-(--gradient-to) bg-clip-text font-display text-6xl font-extrabold tabular-nums text-transparent">
+            <p aria-live="polite" className="mt-2 font-display text-6xl font-extrabold tabular-nums text-foreground">
               {total}
             </p>
             <p className="mt-1 font-mono text-xs text-muted-foreground">

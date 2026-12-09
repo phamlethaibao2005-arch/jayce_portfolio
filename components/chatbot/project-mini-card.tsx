@@ -24,7 +24,7 @@ export function ProjectMiniCard({
           href={`/${locale}/projects/${project.id}`}
           className="flex items-center gap-3 rounded-xl border border-border bg-background p-2.5 transition-colors hover:border-primary/50"
         >
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-(--gradient-from)/20 to-(--gradient-to)/20 font-display text-xs font-bold text-primary/60">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent font-display text-xs font-bold text-primary/60">
             {project.title.charAt(0)}
           </div>
           <div className="min-w-0 flex-1">

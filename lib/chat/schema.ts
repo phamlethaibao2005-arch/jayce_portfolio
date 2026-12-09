@@ -44,7 +44,7 @@ export const botReplySchema = z.object({
     }),
     z.object({
       type: z.literal("show_projects"),
-      projectIds: z.array(z.string()).min(1).max(3),
+      projectIds: z.array(z.string()).min(1).max(6),
     }),
     z.object({ type: z.literal("show_contact") }),
   ]),

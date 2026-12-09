@@ -113,7 +113,7 @@ export function StepFlow({
                   className={cn(
                     "relative flex w-full items-center gap-3 overflow-hidden rounded-xl border px-3 py-2.5 text-left transition-all duration-300",
                     selected
-                      ? "border-primary/60 bg-accent/70 shadow-[0_10px_30px_-14px_var(--glow)]"
+                      ? "border-primary/60 bg-accent/70"
                       : "border-transparent hover:border-border hover:bg-card"
                   )}
                 >
@@ -161,7 +161,7 @@ export function StepFlow({
               exit={{ opacity: 0, x: -12 }}
               transition={{ duration: 0.25 }}
             >
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-(--gradient-from) to-(--gradient-to) text-primary-foreground shadow-[0_10px_30px_-12px_var(--glow)]">
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
                 <CaseIcon name={step.icon} className="size-6" aria-hidden />
               </span>
               <p className="mt-4 font-mono text-xs text-primary">

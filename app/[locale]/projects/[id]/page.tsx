@@ -18,7 +18,6 @@ import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { Reveal } from "@/components/effects/reveal";
 import { SpotlightCard } from "@/components/effects/spotlight-card";
-import { BorderBeam } from "@/components/effects/border-beam";
 import { DetailSection } from "@/components/project-detail/detail-section";
 import { StatCounter } from "@/components/project-detail/stat-counter";
 import { ProjectGallery } from "@/components/project-detail/project-gallery";
@@ -94,11 +93,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <main id="main-content" className="relative flex-1 overflow-x-clip pt-16">
-      {/* Ambient glow, echoing the home hero. */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[38rem] overflow-hidden">
-        <div className="absolute -top-40 left-1/2 size-[44rem] -translate-x-1/2 rounded-full bg-(--gradient-from) opacity-[0.12] blur-3xl" />
-        <div className="absolute -top-10 right-[-10rem] size-[26rem] rounded-full bg-(--gradient-to) opacity-[0.10] blur-3xl" />
-      </div>
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* ── Hero ─────────────────────────────────────────────── */}
@@ -180,8 +174,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </Reveal>
 
             <Reveal direction="left" delay={0.1}>
-              <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_80px_-30px_var(--glow)]">
-                <BorderBeam />
+              <div className="relative overflow-hidden rounded-2xl border border-border bg-card">
                 <div className="flex items-center gap-2 border-b border-border bg-muted/50 px-4 py-2.5">
                   <span className="flex gap-1.5" aria-hidden>
                     <span className="size-2.5 rounded-full bg-[#ff5f57]" />
@@ -238,7 +231,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               {project.stats.map((stat, i) => (
                 <Reveal key={stat.label.en} delay={i * 0.05} className="h-full">
                   <SpotlightCard className="h-full rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/40 sm:p-5">
-                    <p className="bg-gradient-to-r from-(--gradient-from) to-(--gradient-to) bg-clip-text font-display text-3xl font-bold text-transparent sm:text-4xl">
+                    <p className="font-display text-3xl font-bold text-foreground sm:text-4xl">
                       <StatCounter
                         value={stat.value}
                         decimals={stat.decimals}
@@ -343,7 +336,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               key={align}
               href={`/projects/${target.id}`}
               className={cn(
-                "group flex flex-col gap-1 rounded-2xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_12px_40px_-18px_var(--glow)]",
+                "group flex flex-col gap-1 rounded-2xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40",
                 align === "right" && "sm:items-end sm:text-right"
               )}
             >
@@ -360,7 +353,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         <Reveal>
           <div className="relative mb-20 overflow-hidden rounded-3xl border border-border bg-card px-6 py-10 text-center sm:px-10">
-            <div aria-hidden className="absolute inset-0 -z-0 bg-gradient-to-br from-(--gradient-from)/10 to-(--gradient-to)/10" />
             <div className="relative">
               <h2 className="font-display text-2xl font-bold text-foreground sm:text-3xl">{t("ctaTitle")}</h2>
               <p className="mx-auto mt-2 max-w-xl text-muted-foreground">{t("ctaBody")}</p>
